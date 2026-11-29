@@ -6,7 +6,7 @@ import { getCountry, type CurrencyCode } from '@opencaribe/configuration';
 import type { ItemCondition, PriceType } from '@opencaribe/validation';
 import { isValidLocale, translate } from '@opencaribe/localization';
 import { createListingSchema, reportListingSchema } from '@opencaribe/validation';
-import { persistListing } from '@/lib/listings-store';
+import { migrateWalletListings, persistListing } from '@/lib/listings-store';
 import { isGnoAddress } from '@/lib/wallet';
 import { getCurrentUser } from '@/lib/session';
 import { attachWallet, updateUserWhatsapp } from '@/lib/store';
@@ -118,6 +118,8 @@ export async function submitListing(_previous: SubmitState, formData: FormData):
   });
   if (walletAddress && user) {
     await attachWallet(user.id, walletAddress);
+    // Unify identity: wallet-posted ads now belong to the member's account.
+    await migrateWalletListings(walletAddress, user.id);
   }
   const messageKey = walletAddress ? 'post.walletSuccess' : user ? 'post.accountSuccess' : 'post.reviewSuccess';
   return { status: 'success', message: translate(locale, messageKey), listingId: draft.id };
@@ -144,6 +146,7 @@ export async function connectWalletAction(address: string): Promise<{ ok: boolea
   if (!user) return { ok: false, message: 'Sign in to connect your wallet.' };
   if (!isGnoAddress(address)) return { ok: false, message: 'That does not look like a gno.land address.' };
   await attachWallet(user.id, address);
+  await migrateWalletListings(address, user.id);
   revalidatePath('/account', 'page');
   revalidatePath('/', 'layout');
   return { ok: true, message: 'Wallet connected.' };

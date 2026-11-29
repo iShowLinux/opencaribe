@@ -89,7 +89,7 @@ export async function createOrder(input: {
   amountMinor: number;
   currency: string;
   txHash: string;
-  status: 'confirmed' | 'pending';
+  status: 'escrow' | 'completed' | 'pending' | 'confirmed';
 }): Promise<local.LocalOrder> {
   return impl.createOrder(input);
 }
@@ -218,4 +218,20 @@ export async function getNewsMeta(key: string): Promise<string | undefined> {
 
 export async function setNewsMeta(key: string, value: string): Promise<void> {
   return impl.setNewsMeta(key, value);
+}
+
+export async function listOrdersByBuyer(buyerAddress: string): Promise<local.LocalOrder[]> {
+  return impl.listOrdersByBuyer(buyerAddress);
+}
+
+export async function confirmOrder(orderId: string, buyerAddress: string): Promise<local.LocalOrder | undefined> {
+  return impl.confirmOrder(orderId, buyerAddress);
+}
+
+export async function listReports(limit = 30) {
+  return impl.listReports(limit);
+}
+
+export async function listAuditLogs(limit = 30) {
+  return impl.listAuditLogs(limit);
 }

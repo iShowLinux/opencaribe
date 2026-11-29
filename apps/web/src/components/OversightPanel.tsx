@@ -2,7 +2,7 @@ import { Badge, Card } from '@opencaribe/ui';
 import { getLocale } from 'next-intl/server';
 import { formatMoney, type Locale } from '@opencaribe/configuration';
 import { getListingById } from '@/lib/listings-store';
-import { describeSeller, listAllOffers, listAllThreads, listOrders, listUsers } from '@/lib/store';
+import { describeSeller, listAllOffers, listAllThreads, listOrders, listReports, listUsers } from '@/lib/store';
 import { getT } from '@/lib/t';
 import { BanUserButton } from '@/components/ModerationButtons';
 import { Conversation } from '@/components/ConversationCard';
@@ -19,6 +19,7 @@ export async function OversightPanel({ role }: { role: 'admin' | 'moderator' }) 
   const members = await listUsers(30);
   const offers = await listAllOffers(30);
   const orders = await listOrders();
+  const reports = await listReports(20);
   const threads = role === 'admin' ? await listAllThreads(12) : [];
 
   const titles = new Map<string, string>();
@@ -88,6 +89,20 @@ export async function OversightPanel({ role }: { role: 'admin' | 'moderator' }) 
             </div>
           ))}
           {orders.length === 0 && <p className="text-sm text-slate-600 dark:text-slate-400">No transactions yet.</p>}
+        </div>
+      </Card>
+
+      <Card className="mt-6 p-6">
+        <h2 className="text-lg font-semibold text-navy-900 dark:text-navy-50">{t('admin.reportsTitle')}</h2>
+        <div className="mt-4 grid gap-2">
+          {reports.map((report) => (
+            <div key={report.id} className="rounded-lg border border-slate-200 p-3 text-sm dark:border-slate-800">
+              <p className="font-medium text-navy-900 dark:text-navy-50">{report.reason}</p>
+              <p className="mt-1 text-xs text-slate-500">listing {report.listingId.slice(0, 8)}… · {new Date(report.createdAt).toLocaleDateString()}</p>
+              {report.details && <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{report.details}</p>}
+            </div>
+          ))}
+          {reports.length === 0 && <p className="text-sm text-slate-600 dark:text-slate-400">No reports yet.</p>}
         </div>
       </Card>
 

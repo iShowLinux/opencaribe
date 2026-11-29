@@ -59,7 +59,7 @@ export interface LocalOrder {
   amountMinor: number;
   currency: string;
   txHash: string;
-  status: 'confirmed' | 'pending';
+  status: 'escrow' | 'completed' | 'pending' | 'confirmed';
   createdAt: string;
 }
 
@@ -136,9 +136,11 @@ interface StoreShape {
   chatMessages: LocalChatMessage[];
   newsArticles: LocalNewsArticle[];
   newsMeta: Record<string, string>;
+  reports: Array<{ id: string; listingId: string; reporterId: string; reason: string; details?: string; createdAt: string }>;
+  auditLogs: Array<{ id: string; actorId: string; action: string; targetType: string; targetId: string; createdAt: string }>;
 }
 
-const empty: StoreShape = { users: [], sessions: [], threads: [], messages: [], orders: [], ratings: [], offers: [], forumThreads: [], forumReplies: [], chatMessages: [], newsArticles: [], newsMeta: {} };
+const empty: StoreShape = { users: [], sessions: [], threads: [], messages: [], orders: [], ratings: [], offers: [], forumThreads: [], forumReplies: [], chatMessages: [], newsArticles: [], newsMeta: {}, reports: [], auditLogs: [] };
 const store: StoreShape = structuredClone(empty);
 
 const dataDir = process.env.LOCAL_DATA_DIR ?? path.join(process.cwd(), '.opencaribe');
@@ -373,7 +375,7 @@ export async function createOrder(input: {
   amountMinor: number;
   currency: string;
   txHash: string;
-  status: 'confirmed' | 'pending';
+  status: 'escrow' | 'completed' | 'pending' | 'confirmed';
 }): Promise<LocalOrder> {
   await ensureLoaded();
   const order: LocalOrder = { id: id('order'), createdAt: new Date().toISOString(), ...input };
@@ -453,6 +455,8 @@ export function resetStoreForTests(): void {
   store.chatMessages = [];
   store.newsArticles = [];
   store.newsMeta = {};
+  store.reports = [];
+  store.auditLogs = [];
   loaded = true;
 }
 
@@ -653,4 +657,28 @@ export async function setNewsMeta(key: string, value: string): Promise<void> {
   await ensureLoaded();
   store.newsMeta[key] = value;
   await persist();
+}
+
+export async function listOrdersByBuyer(buyerAddress: string): Promise<LocalOrder[]> {
+  await ensureLoaded();
+  return store.orders.filter((order) => order.buyerAddress === buyerAddress).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function confirmOrder(orderId: string, buyerAddress: string): Promise<LocalOrder | undefined> {
+  await ensureLoaded();
+  const order = store.orders.find((entry) => entry.id === orderId);
+  if (!order || order.buyerAddress !== buyerAddress || order.status !== 'escrow') return undefined;
+  order.status = 'completed';
+  await persist();
+  return order;
+}
+
+export async function listReports(limit = 30): Promise<Array<{ id: string; listingId: string; reporterId: string; reason: string; details?: string; createdAt: string }>> {
+  await ensureLoaded();
+  return store.reports.slice(-limit).reverse();
+}
+
+export async function listAuditLogs(limit = 30): Promise<Array<{ id: string; actorId: string; action: string; targetType: string; targetId: string; createdAt: string }>> {
+  await ensureLoaded();
+  return store.auditLogs.slice(-limit).reverse();
 }

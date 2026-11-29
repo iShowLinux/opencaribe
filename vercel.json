@@ -5,11 +5,5 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "regions": [
     "iad1"
-  ],
-  "crons": [
-    {
-      "path": "/api/cron/headlines",
-      "schedule": "23 4 * * *"
-    }
   ]
 }

@@ -18,6 +18,8 @@ import { CryptoPaymentCard } from '@/components/CryptoPaymentCard';
 import { ReportForm } from '@/components/ReportForm';
 import { categoryImage } from '@/lib/images';
 import { getListingById } from '@/lib/listings-store';
+import { listOrdersByBuyer } from '@/lib/store';
+import { ConfirmReceiptButton } from '@/components/ConfirmReceiptButton';
 import { getT } from '@/lib/t';
 
 export default async function ListingPage({ params }: { params: Promise<{ country: string; id: string }> }) {
@@ -59,6 +61,9 @@ export default async function ListingPage({ params }: { params: Promise<{ countr
     : `${listing.sellerId.slice(7, 13)}…${listing.sellerId.slice(-4)}`;
   const ratingStats = await getSellerStats(listing.sellerId);
   const sellerProfileHref = listing.sellerId.startsWith('user:') ? `/${code.toLowerCase()}/u/${listing.sellerId.slice(5)}` : null;
+  const escrowOrder = viewer?.walletAddress
+    ? (await listOrdersByBuyer(viewer.walletAddress)).find((order) => order.listingId === listing.id && order.status === 'escrow')
+    : undefined;
 
   return (
     <Container className="py-10">
@@ -162,6 +167,15 @@ export default async function ListingPage({ params }: { params: Promise<{ countr
               >
                 Ship this item
               </LinkButton>
+            )}
+            {escrowOrder && (
+              <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+                <p className="font-semibold">{t('payment.escrowHeld')}</p>
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <p className="text-xs">{t('payment.escrowHint')}</p>
+                  <ConfirmReceiptButton orderId={escrowOrder.id} />
+                </div>
+              </div>
             )}
             {canPayCrypto && sellerWallet && (
               <WalletPayButton

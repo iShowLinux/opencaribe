@@ -198,3 +198,26 @@ export async function setListingStatus(id: string, status: PublicListing['status
     .returning();
   return row ? mapDbRow(row) : undefined;
 }
+
+/**
+ * Unifies identity: moves wallet-posted ads onto the signed-in member so
+ * ratings, dashboard and moderation act on one person.
+ */
+export async function migrateWalletListings(walletAddress: string, userId: string): Promise<number> {
+  if (!isDatabaseConfigured()) {
+    let moved = 0;
+    for (const listing of store.values()) {
+      if (listing.sellerId === `wallet:${walletAddress}`) {
+        listing.sellerId = `user:${userId}`;
+        moved += 1;
+      }
+    }
+    return moved;
+  }
+  const rows = await getDb()
+    .update(schema.listings)
+    .set({ sellerId: `user:${userId}` })
+    .where(eq(schema.listings.sellerId, `wallet:${walletAddress}`))
+    .returning({ id: schema.listings.id });
+  return rows.length;
+}

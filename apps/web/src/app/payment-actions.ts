@@ -3,7 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { isGnoAddress } from '@/lib/wallet';
 import { getListingById } from '@/lib/listings-store';
-import { createOrder } from '@/lib/store';
+import { confirmOrder, createOrder } from '@/lib/store';
+import { getCurrentUser } from '@/lib/session';
 
 export type PaymentRecordResult =
   | { ok: true; orderId: string }
@@ -43,8 +44,18 @@ export async function recordPayment(input: {
     amountMinor: Math.round(input.amountMinor),
     currency: input.currency,
     txHash: input.txHash.toLowerCase(),
-    status: 'confirmed',
+    status: 'escrow',
   });
   revalidatePath('/', 'layout');
   return { ok: true, orderId: order.id };
+}
+
+/** Buyer releases escrow after receiving the item. */
+export async function confirmReceiptAction(formData: FormData): Promise<void> {
+  const user = await getCurrentUser();
+  if (!user?.walletAddress) return;
+  const orderId = String(formData.get('orderId') ?? '');
+  if (!orderId) return;
+  await confirmOrder(orderId, user.walletAddress);
+  revalidatePath('/', 'layout');
 }

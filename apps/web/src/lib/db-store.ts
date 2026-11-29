@@ -304,7 +304,7 @@ export async function createOrder(input: {
   amountMinor: number;
   currency: string;
   txHash: string;
-  status: 'confirmed' | 'pending';
+  status: 'escrow' | 'completed' | 'pending' | 'confirmed';
 }): Promise<LocalOrder> {
   const [row] = await getDb()
     .insert(schema.paymentOrders)
@@ -327,7 +327,7 @@ export async function createOrder(input: {
     amountMinor: Number(row.amountMinor),
     currency: row.currency,
     txHash: row.txHash,
-    status: row.status === 'pending' ? 'pending' : 'confirmed',
+    status: row.status === 'escrow' || row.status === 'completed' || row.status === 'pending' ? row.status : 'confirmed',
     createdAt: row.createdAt.toISOString(),
   };
 }
@@ -345,7 +345,7 @@ export async function listOrders(): Promise<LocalOrder[]> {
     amountMinor: Number(row.amountMinor),
     currency: row.currency,
     txHash: row.txHash,
-    status: row.status === 'pending' ? 'pending' : 'confirmed',
+    status: row.status === 'escrow' || row.status === 'completed' || row.status === 'pending' ? row.status : 'confirmed',
     createdAt: row.createdAt.toISOString(),
   }));
 }
@@ -625,4 +625,67 @@ export async function getNewsMeta(key: string): Promise<string | undefined> {
 
 export async function setNewsMeta(key: string, value: string): Promise<void> {
   await getDb().insert(schema.newsMeta).values({ key, value }).onConflictDoUpdate({ target: schema.newsMeta.key, set: { value } });
+}
+
+export async function listOrdersByBuyer(buyerAddress: string): Promise<LocalOrder[]> {
+  const rows = await getDb()
+    .select()
+    .from(schema.paymentOrders)
+    .where(eq(schema.paymentOrders.buyerAddress, buyerAddress))
+    .orderBy(desc(schema.paymentOrders.createdAt));
+  return rows.map((row) => ({
+    id: row.id,
+    listingId: row.listingId ?? '',
+    buyerAddress: row.buyerAddress,
+    sellerAddress: row.sellerAddress,
+    amountMinor: Number(row.amountMinor),
+    currency: row.currency,
+    txHash: row.txHash,
+    status: row.status === 'escrow' || row.status === 'completed' || row.status === 'pending' ? row.status : 'confirmed',
+    createdAt: row.createdAt.toISOString(),
+  }));
+}
+
+export async function confirmOrder(orderId: string, buyerAddress: string): Promise<LocalOrder | undefined> {
+  const [row] = await getDb()
+    .update(schema.paymentOrders)
+    .set({ status: 'completed' })
+    .where(and(eq(schema.paymentOrders.id, orderId), eq(schema.paymentOrders.buyerAddress, buyerAddress), eq(schema.paymentOrders.status, 'escrow')))
+    .returning();
+  if (!row) return undefined;
+  return {
+    id: row.id,
+    listingId: row.listingId ?? '',
+    buyerAddress: row.buyerAddress,
+    sellerAddress: row.sellerAddress,
+    amountMinor: Number(row.amountMinor),
+    currency: row.currency,
+    txHash: row.txHash,
+    status: 'completed',
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
+export async function listReports(limit = 30) {
+  const rows = await getDb().select().from(schema.reports).orderBy(desc(schema.reports.createdAt)).limit(limit);
+  return rows.map((row) => ({
+    id: row.id,
+    listingId: row.listingId ?? '',
+    reporterId: row.reporterId ?? '',
+    reason: row.reason,
+    details: row.details ?? undefined,
+    createdAt: row.createdAt.toISOString(),
+  }));
+}
+
+export async function listAuditLogs(limit = 30) {
+  const rows = await getDb().select().from(schema.auditLog).orderBy(desc(schema.auditLog.createdAt)).limit(limit);
+  return rows.map((row) => ({
+    id: row.id ?? '',
+    actorId: row.actorId ?? '',
+    action: row.action,
+    targetType: row.targetType,
+    targetId: row.targetId,
+    createdAt: row.createdAt.toISOString(),
+  }));
 }

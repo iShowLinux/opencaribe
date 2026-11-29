@@ -227,7 +227,8 @@
     "cancel": "Cancel",
     "whatsappTitle": "WhatsApp",
     "whatsappHint": "Add your number so buyers can reach you on WhatsApp. Shown on your public profile.",
-    "whatsappSave": "Save"
+    "whatsappSave": "Save",
+    "myPurchases": "My purchases"
   },
   "profile": {
     "title": "Seller profile",
@@ -300,7 +301,8 @@
     "banned": "Banned",
     "offersTitle": "All offers",
     "transactionsTitle": "Transactions",
-    "conversationsTitle": "Conversations (read-only)"
+    "conversationsTitle": "Conversations (read-only)",
+    "reportsTitle": "Reports"
   },
   "legal": {
     "about": "About the project",
@@ -368,7 +370,9 @@
       "crypto": "Crypto via Adena"
     },
     "siteBanner": "Pay with crypto using your Adena wallet — live on testnet.",
-    "payReferenceNote": "Adena conversion at the demo reference rate: {rate} GNOT per 1 {currency}. Mainnet settlement will use a live oracle."
+    "payReferenceNote": "Adena conversion at the demo reference rate: {rate} GNOT per 1 {currency}. Mainnet settlement will use a live oracle.",
+    "escrowHeld": "Payment held in escrow",
+    "escrowHint": "Confirm once you have received the item."
   },
   "news": {
     "title": "Caribbean News Live",
@@ -394,7 +398,9 @@
     "nowPlaying": "Now playing",
     "country": "Country",
     "language": "Language",
-    "owner": "Operator"
+    "owner": "Operator",
+    "tabLive": "Live TV",
+    "tabHeadlines": "Headlines"
   },
   "footer": {
     "tagline": "Open marketplace infrastructure for the Caribbean and Latin America.",
@@ -415,7 +421,8 @@
   },
   "chat": {
     "title": "Live visitor chat",
-    "subtitle": "A room for everyone signed in right now. Be excellent to each other."
+    "subtitle": "A room for everyone signed in right now. Be excellent to each other.",
+    "toInbox": "Open my inbox →"
   },
   "headlines": {
     "title": "Caribbean current events",

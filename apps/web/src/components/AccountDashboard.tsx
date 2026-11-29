@@ -5,6 +5,7 @@ import { AccountWalletCard } from '@/components/AccountWalletCard';
 import { OfferHistory } from '@/components/OfferHistory';
 import { OversightPanel } from '@/components/OversightPanel';
 import { ContactCard } from '@/components/ContactCard';
+import { PurchasesCard } from '@/components/PurchasesCard';
 import { getCurrentUser } from '@/lib/session';
 import { getSellerStats, listRatingsForSeller } from '@/lib/store';
 import { listListingsBySeller } from '@/lib/listings-store';
@@ -108,6 +109,7 @@ export async function AccountDashboard({ countryCode }: { countryCode?: string }
         </div>
       </Card>
       <OfferHistory />
+      <PurchasesCard />
       {user.role === 'admin' || user.role === 'moderator' ? <OversightPanel role={user.role} /> : null}
     </Container>
   );

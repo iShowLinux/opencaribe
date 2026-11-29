@@ -227,7 +227,8 @@
     "cancel": "Cancelar",
     "whatsappTitle": "WhatsApp",
     "whatsappHint": "Añade tu número para que los compradores te escriban por WhatsApp. Se muestra en tu perfil público.",
-    "whatsappSave": "Guardar"
+    "whatsappSave": "Guardar",
+    "myPurchases": "Mis compras"
   },
   "profile": {
     "title": "Perfil del vendedor",
@@ -300,7 +301,8 @@
     "banned": "Suspendido",
     "offersTitle": "Todas las ofertas",
     "transactionsTitle": "Transacciones",
-    "conversationsTitle": "Conversaciones (solo lectura)"
+    "conversationsTitle": "Conversaciones (solo lectura)",
+    "reportsTitle": "Reportes"
   },
   "legal": {
     "about": "Sobre el proyecto",
@@ -368,7 +370,9 @@
       "crypto": "Cripto con Adena"
     },
     "siteBanner": "Paga con cripto usando tu billetera Adena: activo en la red de prueba.",
-    "payReferenceNote": "Conversión con Adena a la tasa de referencia de demostración: {rate} GNOT por 1 {currency}. El settling en mainnet usará un oráculo en vivo."
+    "payReferenceNote": "Conversión con Adena a la tasa de referencia de demostración: {rate} GNOT por 1 {currency}. El settling en mainnet usará un oráculo en vivo.",
+    "escrowHeld": "Pago retenido en custodia",
+    "escrowHint": "Confirma cuando hayas recibido el artículo."
   },
   "news": {
     "title": "Noticias del Caribe en vivo",
@@ -394,7 +398,9 @@
     "nowPlaying": "Reproduciendo",
     "country": "País",
     "language": "Idioma",
-    "owner": "Operador"
+    "owner": "Operador",
+    "tabLive": "TV en vivo",
+    "tabHeadlines": "Noticias"
   },
   "footer": {
     "tagline": "Infraestructura abierta de mercado para el Caribe y Latinoamérica.",
@@ -415,7 +421,8 @@
   },
   "chat": {
     "title": "Chat en vivo de visitantes",
-    "subtitle": "Una sala para todos los que están conectados ahora. Sean excelentes entre sí."
+    "subtitle": "Una sala para todos los que están conectados ahora. Sean excelentes entre sí.",
+    "toInbox": "Abrir mi bandeja →"
   },
   "headlines": {
     "title": "Actualidad del Caribe",
