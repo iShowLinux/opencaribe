@@ -77,7 +77,7 @@ function decode(value: string): string {
 
 async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(7000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; OpenCaribe/1.0)', accept: 'application/rss+xml, application/xml, text/xml, */*' } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(6000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; OpenCaribe/1.0)', accept: 'application/rss+xml, application/xml, text/xml, */*' } });
     if (!response.ok) {
       console.warn(`[headlines] ${outlet} HTTP ${response.status}`);
       return [];
@@ -134,13 +134,21 @@ export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
     url: `https://news.google.com/rss/search?q=${encodeURIComponent(COUNTRIES[code].displayName)}&hl=en-US&gl=US&ceid=US:en`,
     country: code,
   }));
-  const results = await Promise.all(
-    [...FEEDS, ...googleFeeds].map(async (feed) => {
-      const articles = await fetchFeed(feed.outlet, feed.url, feed.country);
-      perFeed.push({ outlet: feed.outlet, count: articles.length });
-      return articles;
-    }),
-  );
+  // Concurrency pool: bursting 40+ simultaneous fetches exhausts serverless
+  // sockets and every request hangs. Small batches stay reliable.
+  const allFeeds = [...FEEDS, ...googleFeeds];
+  const results: FetchedArticle[][] = [];
+  for (let index = 0; index < allFeeds.length; index += 6) {
+    const batch = allFeeds.slice(index, index + 6);
+    const settled = await Promise.all(
+      batch.map(async (feed) => {
+        const articles = await fetchFeed(feed.outlet, feed.url, feed.country);
+        perFeed.push({ outlet: feed.outlet, count: articles.length });
+        return articles;
+      }),
+    );
+    results.push(...settled);
+  }
   const flat = results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 80);
   (globalThis as Record<string, unknown>).__headlineFeeds = { count: flat.length, perFeed };
   return flat;
