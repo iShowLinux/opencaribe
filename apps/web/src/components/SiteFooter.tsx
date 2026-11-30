@@ -35,7 +35,7 @@ export async function SiteFooter() {
   return (
     <footer className="mt-20 bg-navy-950 text-navy-100">
       <Container className="py-14">
-        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1.8fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <BrandMark size={44} />
@@ -49,14 +49,16 @@ export async function SiteFooter() {
 
           <nav aria-label={t('footer.markets')}>
             <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">{t('footer.markets')}</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              {COUNTRY_CODES.map((code) => (
-                <li key={code}>
-                  <Link href={`/${code.toLowerCase()}`} className="text-navy-100 transition-colors hover:text-teal-300">
-                    {COUNTRIES[code].displayName}
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-4 columns-1 gap-6 text-sm sm:columns-2">
+              {[...COUNTRY_CODES]
+                .sort((a, b) => COUNTRIES[a].displayName.localeCompare(COUNTRIES[b].displayName))
+                .map((code) => (
+                  <li key={code} className="mb-2 break-inside-avoid">
+                    <Link href={`/${code.toLowerCase()}`} className="text-navy-100 transition-colors hover:text-teal-300">
+                      {COUNTRIES[code].displayName}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </nav>
 
@@ -87,9 +89,9 @@ export async function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-navy-300">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-navy-200">
           <p>{t('footer.rights')}</p>
-          <p className="text-navy-400">MIT License · Open source on GitHub · {t('footer.tagline')}</p>
+          <p className="text-navy-300">MIT License · Open source on GitHub · {t('footer.tagline')}</p>
         </div>
       </Container>
     </footer>

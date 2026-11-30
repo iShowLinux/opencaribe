@@ -16,7 +16,8 @@
     "admin": "Administration",
     "news": "News",
     "searchPlaceholder": "Search the marketplace",
-    "liveChat": "Live chat"
+    "liveChat": "Live chat",
+    "payments": "Payments"
   },
   "home": {
     "heroTitle": "Find it close to home",

@@ -41,7 +41,7 @@ export function SiteHeader({ userName, userRole }: Props) {
             name="q"
             type="search"
             placeholder={nav('searchPlaceholder')}
-            className="w-32 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-navy-900 placeholder:text-slate-400 focus:w-44 focus:border-teal-500 focus:outline-none sm:w-40 dark:border-slate-700 dark:bg-slate-900 dark:text-navy-50"
+            className="w-40 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-navy-900 placeholder:text-slate-400 focus:w-52 focus:border-teal-500 focus:outline-none sm:w-44 dark:border-slate-700 dark:bg-slate-900 dark:text-navy-50"
           />
         </form>
 
