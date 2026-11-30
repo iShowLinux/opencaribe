@@ -1,12 +1,14 @@
 import { fetchCaribbeanHeadlines } from '@/lib/news-feeds';
 import { getNewsMeta, listNewsArticles, setNewsMeta, upsertNewsArticles } from './store';
 
-const STALE_MS = 20 * 60 * 1000;
+const STALE_MS = 60 * 60 * 1000;
 
 /** Refreshes the headline board from US outlets. Errors leave the last cache intact. */
 export async function refreshHeadlines(): Promise<number> {
   const articles = await fetchCaribbeanHeadlines();
-  await upsertNewsArticles(articles.map((article) => ({ ...article })));
+  const unique = new Map<string, (typeof articles)[number]>();
+  for (const article of articles) if (!unique.has(article.url)) unique.set(article.url, article);
+  await upsertNewsArticles([...unique.values()]);
   await setNewsMeta('last_fetch', new Date().toISOString());
   return articles.length;
 }

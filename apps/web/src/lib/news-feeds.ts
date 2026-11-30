@@ -77,7 +77,11 @@ function decode(value: string): string {
 
 async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    let response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    if (response.status === 429) {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    }
     if (!response.ok) {
       console.warn(`[headlines] ${outlet} HTTP ${response.status}`);
       return [];
@@ -135,18 +139,37 @@ export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
   // sockets and every request hangs. Small batches stay reliable.
   const allFeeds = [...FEEDS, ...googleFeeds];
   const results: FetchedArticle[][] = [];
-  for (let index = 0; index < allFeeds.length; index += 6) {
-    const batch = allFeeds.slice(index, index + 6);
+  const perCountry = new Map<string, number>();
+  for (let index = 0; index < allFeeds.length; index += 5) {
+    const batch = allFeeds.slice(index, index + 5);
     const settled = await Promise.all(
       batch.map(async (feed) => {
         const articles = await fetchFeed(feed.outlet, feed.url, feed.country);
         perFeed.push({ outlet: feed.outlet, count: articles.length });
+        if (feed.country) {
+          perCountry.set(feed.country, (perCountry.get(feed.country) ?? 0) + articles.length);
+        }
         return articles;
       }),
     );
     results.push(...settled);
+    if (index + 5 < allFeeds.length) await new Promise((resolve) => setTimeout(resolve, 600));
   }
-  const flat = results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 200);
+
+  // Bing News covers markets Google rate-limited or missed (one top story each).
+  const bingOnly = COUNTRY_CODES.filter((code) => (perCountry.get(code) ?? 0) === 0);
+  for (const code of bingOnly) {
+    const term = encodeURIComponent(COUNTRIES[code].displayName);
+    const articles = await fetchFeed(COUNTRIES[code].displayName, `https://www.bing.com/news/search?q=${term}&format=rss`, code);
+    perFeed.push({ outlet: `${COUNTRIES[code].displayName} (Bing)`, count: articles.length });
+    results.push(articles);
+  }
+
+  const deduped = new Map<string, FetchedArticle>();
+  for (const article of results.flat()) {
+    if (!deduped.has(article.url)) deduped.set(article.url, article);
+  }
+  const flat = [...deduped.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 200);
   (globalThis as Record<string, unknown>).__headlineFeeds = { count: flat.length, perFeed };
   return flat;
 }
