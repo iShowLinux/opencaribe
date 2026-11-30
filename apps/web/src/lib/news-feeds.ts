@@ -78,9 +78,13 @@ function decode(value: string): string {
 async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(7000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; OpenCaribe/1.0)', accept: 'application/rss+xml, application/xml, text/xml, */*' } });
-    if (!response.ok) return [];
+    if (!response.ok) {
+      console.warn(`[headlines] ${outlet} HTTP ${response.status}`);
+      return [];
+    }
     const xml = await response.text();
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+    if (items.length === 0) console.warn(`[headlines] ${outlet} parsed 0 items (len ${xml.length})`);
     const articles: FetchedArticle[] = [];
     for (const item of items.slice(0, 40)) {
       const block = item[1] ?? '';
