@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import type { Locale } from '@opencaribe/configuration';
 import { formatMoney } from '@opencaribe/configuration';
-import { Badge, Container, SectionTitle } from '@opencaribe/ui';
+import {Badge, Container} from '@opencaribe/ui';
 import { getUserById, getSellerStats, listRatingsForSeller } from '@/lib/store';
 import { listListingsBySeller } from '@/lib/listings-store';
 import { getT } from '@/lib/t';
@@ -33,7 +33,7 @@ export async function SellerProfile({ userId, countryCode }: { userId: string; c
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <SectionTitle>{t('profile.title')}</SectionTitle>
+          <h1 className="text-3xl font-black tracking-tight text-navy-900 dark:text-navy-50">{t('profile.title')}</h1>
           <p className="mt-2 text-lg font-bold text-navy-900 dark:text-navy-50">{seller.name}</p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {t('profile.memberSince', { date: new Date(seller.createdAt).toLocaleDateString() })}

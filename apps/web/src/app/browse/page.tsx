@@ -1,5 +1,7 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Container, SectionTitle } from '@opencaribe/ui';
+import {Container} from '@opencaribe/ui';
 import { ListingCard } from '@/components/ListingCard';
 import { listListingsByStatus } from '@/lib/listings-store';
 import { COUNTRIES, toCountryCode, type Locale } from '@opencaribe/configuration';
@@ -12,6 +14,11 @@ function buildHref(q: string, country: string): string {
   if (country !== 'all') params.set('country', country);
   const qs = params.toString();
   return qs ? `/browse?${qs}` : '/browse';
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return seo(t('nav.browse'), t('browse.subtitle'));
 }
 
 export default async function BrowsePage({
@@ -32,7 +39,7 @@ export default async function BrowsePage({
 
   return (
     <Container className="py-12">
-      <SectionTitle>{t('nav.browse')}</SectionTitle>
+      <h1 className="text-3xl font-black tracking-tight text-navy-900 dark:text-navy-50">{t('nav.browse')}</h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t('browse.subtitle')}</p>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">

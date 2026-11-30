@@ -1,3 +1,5 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import { Badge, Card, Container, SectionTitle } from '@opencaribe/ui';
 import { formatMinorUnits } from '@opencaribe/payments';
 import { CryptoPaymentCard } from '@/components/CryptoPaymentCard';
@@ -5,6 +7,11 @@ import { listOrders } from '@/lib/store';
 import { getListingById } from '@/lib/listings-store';
 import { getT } from '@/lib/t';
 import { COUNTRIES } from '@opencaribe/configuration';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return seo(t('payment.pageTitle'), t('payment.pageIntro'));
+}
 
 export default async function PaymentsPage() {
   const t = await getT();

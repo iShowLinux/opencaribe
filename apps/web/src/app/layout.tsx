@@ -13,13 +13,28 @@ import { SiteFooter } from '@/components/SiteFooter';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://opencaribe.vercel.app'),
   title: {
-    default: 'OpenCaribe — The marketplace built for our islands',
+    default: 'OpenCaribe — The Caribbean marketplace for buyers and sellers',
     template: '%s · OpenCaribe',
   },
   description:
-    'An open-source, privacy-first classifieds marketplace for Trinidad and Tobago and Venezuela.',
+    'Buy and sell across 33 Caribbean markets: property, vehicles, jobs, services and more. Open-source, privacy-first classifieds with optional Adena crypto checkout.',
   applicationName: 'OpenCaribe',
+  keywords: ['Caribbean marketplace', 'classifieds', 'buy and sell Caribbean', 'Trinidad and Tobago', 'Jamaica', 'Venezuela', 'OpenCaribe'],
+  openGraph: {
+    type: 'website',
+    siteName: 'OpenCaribe',
+    locale: 'en_US',
+    title: 'OpenCaribe — The Caribbean marketplace for buyers and sellers',
+    description: 'Buy and sell across 33 Caribbean markets. Open-source, privacy-first classifieds.',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'OpenCaribe',
+    description: 'Buy and sell across 33 Caribbean markets.',
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

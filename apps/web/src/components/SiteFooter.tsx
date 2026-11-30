@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { COUNTRIES, COUNTRY_CODES } from '@opencaribe/configuration';
+import { Container } from '@opencaribe/ui';
+import { BrandMark } from './BrandMark';
 import { getT } from '@/lib/t';
 
 const INFO_LINKS = [
@@ -11,42 +13,85 @@ const INFO_LINKS = [
   { slug: 'opensource', key: 'legal.opensource' },
 ];
 
+const PLATFORM_LINKS: Array<{ href: string; key: string }> = [
+  { href: '/post', key: 'nav.post' },
+  { href: '/browse', key: 'nav.browse' },
+  { href: '/account', key: 'nav.account' },
+  { href: '/messages', key: 'nav.messages' },
+  { href: '/chat', key: 'nav.liveChat' },
+  { href: '/community', key: 'nav.community' },
+  { href: '/payments', key: 'nav.payments' },
+  { href: '/shipping', key: 'shipping.title' },
+];
+
+const RESOURCE_LINKS: Array<{ href: string; key: string }> = [
+  { href: '/news', key: 'news.title' },
+  { href: '/headlines', key: 'headlines.title' },
+  ...INFO_LINKS.map((item) => ({ href: `/info/${item.slug}`, key: item.key })),
+];
+
 export async function SiteFooter() {
   const t = await getT();
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-navy-900/40">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
-        <div>
-          <p className="font-bold text-navy-900 dark:text-navy-50">OpenCaribe</p>
-          <p className="mt-2 max-w-xs text-sm text-slate-600 dark:text-slate-400">{t('footer.tagline')}</p>
+    <footer className="mt-20 bg-navy-950 text-navy-100">
+      <Container className="py-14">
+        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <BrandMark size={44} />
+              <span className="text-xl font-black tracking-tight text-white">OpenCaribe</span>
+            </div>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-navy-200">{t('footer.tagline')}</p>
+            <p className="mt-4 inline-block rounded-full border border-teal-400/40 bg-teal-400/10 px-3 py-1 text-xs font-semibold text-teal-300">
+              {t('footer.marketCount', { count: COUNTRY_CODES.length })}
+            </p>
+          </div>
+
+          <nav aria-label={t('footer.markets')}>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">{t('footer.markets')}</h3>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              {COUNTRY_CODES.map((code) => (
+                <li key={code}>
+                  <Link href={`/${code.toLowerCase()}`} className="text-navy-100 transition-colors hover:text-teal-300">
+                    {COUNTRIES[code].displayName}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t('footer.platform')}>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">{t('footer.platform')}</h3>
+            <ul className="mt-4 space-y-2 text-sm">
+              {PLATFORM_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-navy-100 transition-colors hover:text-teal-300">
+                    {t(link.key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t('footer.resources')}>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-teal-300">{t('footer.resources')}</h3>
+            <ul className="mt-4 space-y-2 text-sm">
+              {RESOURCE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-navy-100 transition-colors hover:text-teal-300">
+                    {t(link.key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-navy-900 dark:text-navy-50">{t('footer.project')}</p>
-          <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-400">
-            {COUNTRY_CODES.map((code) => (
-              <li key={code}><Link href={`/${code.toLowerCase()}`} className="hover:text-teal-700">{COUNTRIES[code].displayName}</Link></li>
-            ))}
-            <li><Link href="/info/opensource" className="hover:text-teal-700">GitHub</Link></li>
-            <li><Link href="/news" className="hover:text-teal-700">News</Link></li>
-            <li><Link href="/headlines" className="hover:text-teal-700">Caribbean headlines</Link></li>
-            <li><Link href="/chat" className="hover:text-teal-700">Live chat</Link></li>
-            <li><Link href="/payments" className="hover:text-teal-700">Payments</Link></li>
-            <li><Link href="/shipping" className="hover:text-teal-700">Shipping matrix</Link></li>
-            <li><Link href="/community" className="hover:text-teal-700">Community</Link></li>
-          </ul>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-navy-300">
+          <p>{t('footer.rights')}</p>
+          <p className="text-navy-400">MIT License · Open source on GitHub · {t('footer.tagline')}</p>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-navy-900 dark:text-navy-50">{t('footer.legal')}</p>
-          <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-400">
-            {INFO_LINKS.map((item) => (
-              <li key={item.slug}><Link href={`/info/${item.slug}`} className="hover:text-teal-700">{t(item.key)}</Link></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-slate-200 px-4 py-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        {t('footer.rights')}
-      </div>
+      </Container>
     </footer>
   );
 }

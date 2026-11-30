@@ -1,3 +1,5 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 import { CATEGORIES, COUNTRIES, toCountryCode, type Locale } from '@opencaribe/configuration';
 import { listCities, listRegions } from '@opencaribe/geography';
@@ -10,6 +12,12 @@ import { getAllListings } from '@/lib/listings-store';
 import { getT } from '@/lib/t';
 
 type SearchParams = Record<string, string | string[] | undefined>;
+
+export async function generateMetadata({ params }: { params: Promise<{ country: string }> }): Promise<Metadata> {
+  const code = toCountryCode((await params).country);
+  if (!code) return seo('Search — OpenCaribe', 'Search listings across the Caribbean.');
+  return seo(`Search listings in ${COUNTRIES[code].displayName}`, `Buy and sell in ${COUNTRIES[code].displayName}: browse active OpenCaribe listings.`);
+}
 
 export default async function SearchPage({
   params,

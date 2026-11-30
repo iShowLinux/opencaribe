@@ -1,11 +1,18 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale } from 'next-intl/server';
 import type { Locale } from '@opencaribe/configuration';
-import { Badge, Container, SectionTitle } from '@opencaribe/ui';
+import {Badge, Container} from '@opencaribe/ui';
 import { getT } from '@/lib/t';
 import { listNewsChannels, listNewsCountries } from '@/lib/channels';
 
 type SearchParams = Record<string, string | string[] | undefined>;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return seo(t('news.title'), t('news.subtitle'));
+}
 
 export default async function NewsPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
@@ -18,7 +25,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
   return (
     <Container className="py-10">
-      <SectionTitle>{t('news.title')}</SectionTitle>
+      <h1 className="text-3xl font-black tracking-tight text-navy-900 dark:text-navy-50">{t('news.title')}</h1>
       <div className="mt-4 flex gap-2">
         <Link href="/news" className="rounded-full bg-teal-600 px-3 py-1 text-sm font-medium text-white">{t('news.tabLive')}</Link>
         <Link href="/headlines" className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">{t('news.tabHeadlines')}</Link>

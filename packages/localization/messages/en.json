@@ -406,7 +406,11 @@
     "tagline": "Open marketplace infrastructure for the Caribbean and Latin America.",
     "project": "Project",
     "legal": "Legal & safety",
-    "rights": "OpenCaribe. Released under the MIT license."
+    "rights": "OpenCaribe. Released under the MIT license.",
+    "markets": "Markets",
+    "platform": "Platform",
+    "resources": "Resources",
+    "marketCount": "{count} Caribbean markets"
   },
   "common": {
     "loading": "Loading…",

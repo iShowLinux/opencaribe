@@ -1,7 +1,14 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Badge, Card, Container, SectionTitle } from '@opencaribe/ui';
+import {Badge, Card, Container} from '@opencaribe/ui';
 import { getHeadlineBoard } from '@/lib/headlines';
 import { getT } from '@/lib/t';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return seo(t('headlines.title'), t('headlines.subtitle'));
+}
 
 export default async function HeadlinesPage() {
   const t = await getT();
@@ -9,7 +16,7 @@ export default async function HeadlinesPage() {
 
   return (
     <Container className="py-12">
-      <SectionTitle>{t('headlines.title')}</SectionTitle>
+      <h1 className="text-3xl font-black tracking-tight text-navy-900 dark:text-navy-50">{t('headlines.title')}</h1>
       <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{t('headlines.subtitle')}</p>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">

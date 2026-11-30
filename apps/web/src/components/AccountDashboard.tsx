@@ -1,4 +1,4 @@
-import { Container, Card, SectionTitle, Badge } from '@opencaribe/ui';
+import {Container, Card, Badge} from '@opencaribe/ui';
 import { LinkButton } from '@/components/LinkButton';
 import { LogoutButton } from '@/components/LogoutButton';
 import { AccountWalletCard } from '@/components/AccountWalletCard';
@@ -47,7 +47,7 @@ export async function AccountDashboard({ countryCode }: { countryCode?: string }
     <Container className="max-w-4xl py-12">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <SectionTitle>{t('dashboard.title')}</SectionTitle>
+          <h1 className="text-3xl font-black tracking-tight text-navy-900 dark:text-navy-50">{t('dashboard.title')}</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             {user.name} · {user.email}
           </p>

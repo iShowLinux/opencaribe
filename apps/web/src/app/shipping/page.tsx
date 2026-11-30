@@ -1,8 +1,15 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Container, SectionTitle } from '@opencaribe/ui';
+import {Container} from '@opencaribe/ui';
 import { getCurrentUser } from '@/lib/session';
 import { getT } from '@/lib/t';
 import { ShipQuoteForm } from '@/components/ShipQuoteForm';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return seo(t('shipping.title'), t('shipping.subtitle'));
+}
 
 export default async function ShippingPage({
   searchParams,
@@ -15,7 +22,7 @@ export default async function ShippingPage({
 
   return (
     <Container className="max-w-3xl py-12">
-      <SectionTitle>{t('title')}</SectionTitle>
+      <h1 className="text-3xl font-black tracking-tight text-navy-900 dark:text-navy-50">{t('title')}</h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t('subtitle')}</p>
 
       <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50 p-5 dark:border-teal-900 dark:bg-teal-950/40">

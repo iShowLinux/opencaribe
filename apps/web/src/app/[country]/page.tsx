@@ -1,3 +1,5 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 import { CATEGORIES, COUNTRIES, toCountryCode, type Locale } from '@opencaribe/configuration';
 import { notFound } from 'next/navigation';
@@ -7,6 +9,15 @@ import { CategoryCard } from '@/components/CategoryCard';
 import { ListingCard } from '@/components/ListingCard';
 import { getAllListings } from '@/lib/listings-store';
 import { getT } from '@/lib/t';
+
+export async function generateMetadata({ params }: { params: Promise<{ country: string }> }): Promise<Metadata> {
+  const { country } = await params;
+  const code = toCountryCode(country);
+  const t = await getT();
+  if (!code) return seo('Page not found', 'This market does not exist.');
+  const countryConfig = COUNTRIES[code];
+  return seo(`${countryConfig.displayName} — buy and sell`, t('country.subtitle', { country: countryConfig.displayName }));
+}
 
 export default async function CountryPage({ params }: { params: Promise<{ country: string }> }) {
   const { country: rawCode } = await params;

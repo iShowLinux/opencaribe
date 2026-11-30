@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Badge, Card, Container, SectionTitle } from '@opencaribe/ui';
+import {Badge, Card, Container} from '@opencaribe/ui';
 import { getCurrentUser } from '@/lib/session';
 import { getUserById, listForumThreads } from '@/lib/store';
 import { getT } from '@/lib/t';
@@ -33,7 +33,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
 
   return (
     <Container className="py-12">
-      <SectionTitle>{t('title')}</SectionTitle>
+      <h1 className="text-3xl font-black tracking-tight text-navy-900 dark:text-navy-50">{t('title')}</h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t('subtitle')}</p>
 
       <div className="mt-6 flex flex-wrap gap-2">

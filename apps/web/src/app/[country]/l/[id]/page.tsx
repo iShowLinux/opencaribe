@@ -1,3 +1,5 @@
+import { seo } from '@/lib/seo';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getLocale } from 'next-intl/server';
@@ -21,6 +23,15 @@ import { getListingById } from '@/lib/listings-store';
 import { listOrdersByBuyer } from '@/lib/store';
 import { ConfirmReceiptButton } from '@/components/ConfirmReceiptButton';
 import { getT } from '@/lib/t';
+
+export async function generateMetadata({ params }: { params: Promise<{ country: string; id: string }> }): Promise<Metadata> {
+  const { country, id } = await params;
+  const code = toCountryCode(country);
+  const listing = await getListingById(id);
+  if (!listing || !code || listing.countryCode !== code) return seo('Listing not found', 'This listing is no longer available.');
+  const summary = listing.description.replace(/\s+/g, ' ').slice(0, 155).trim();
+  return seo(`${listing.title} — ${COUNTRIES[code].displayName}`, summary);
+}
 
 export default async function ListingPage({ params }: { params: Promise<{ country: string; id: string }> }) {
   const { country: rawCode, id } = await params;
