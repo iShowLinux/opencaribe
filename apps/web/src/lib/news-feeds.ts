@@ -23,6 +23,7 @@ const FEEDS: FeedSource[] = [
   { outlet: 'The Washington Post', url: 'https://feeds.washingtonpost.com/rss/world' },
   { outlet: 'CBS News', url: 'https://www.cbsnews.com/latest/rss/world' },
   { outlet: 'NPR', url: 'https://feeds.npr.org/1004/rss' },
+  { outlet: 'Caribbean Journal', url: 'https://caribjournal.com/feed/' },
   { outlet: 'Jamaica Observer', url: 'https://jamaicaobserver.com/feed', country: 'JM' },
   { outlet: 'The Nation (Barbados)', url: 'https://www.nationnews.com/feed/', country: 'BB' },
   { outlet: 'Dominican Today', url: 'https://dominicantoday.com/feed/', country: 'DO' },
@@ -73,7 +74,7 @@ function decode(value: string): string {
 
 async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(9000), headers: { 'user-agent': 'OpenCaribe/1.0' } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(12000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; OpenCaribe/1.0)', accept: 'application/rss+xml, application/xml, text/xml, */*' } });
     if (!response.ok) return [];
     const xml = await response.text();
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
@@ -100,7 +101,8 @@ async function fetchFeed(outlet: string, url: string, country?: string): Promise
       if (articles.length >= 5) break;
     }
     return articles;
-  } catch {
+  } catch (error) {
+    console.warn(`[headlines] ${outlet} failed: ${error instanceof Error ? error.message : 'unknown'}`);
     return [];
   }
 }
