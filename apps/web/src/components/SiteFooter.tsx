@@ -91,7 +91,7 @@ export async function SiteFooter() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-navy-200">
           <p>{t('footer.rights')}</p>
-          <p className="text-navy-300">MIT License · Open source on GitHub · {t('footer.tagline')}</p>
+          <p className="text-navy-300">Open source on GitHub · {t('footer.tagline')}</p>
         </div>
       </Container>
     </footer>
