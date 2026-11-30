@@ -31,7 +31,6 @@ const FEEDS: FeedSource[] = [
   { outlet: 'Breaking Belize News', url: 'https://breakingbelizenews.com/feed/', country: 'BZ' },
   { outlet: 'Noticel (Puerto Rico)', url: 'https://www.noticel.com/feed', country: 'PR' },
   { outlet: 'St. Lucia News Online', url: 'https://stlucianewsonline.com/feed/', country: 'LC' },
-  { outlet: 'SVG Nation', url: 'https://www.svgnation.com/feed/', country: 'VC' },
   { outlet: 'Antigua News Room', url: 'https://antigua.news/feed/', country: 'AG' },
 ];
 
@@ -90,7 +89,12 @@ async function fetchFeed(outlet: string, url: string, country?: string): Promise
       const description = pick('description') || pick('summary');
       const date = pick('pubDate') || pick('dc:date');
       if (!title || !link) continue;
-      if (!matches(`${title} ${description}`, country)) continue;
+      // Regional outlets: always carry their three latest stories (they are
+      // country-specific by nature) plus any keyword-matching item. Global
+      // outlets stay keyword-filtered.
+      const countrySpecific = Boolean(country);
+      const accepted = matches(`${title} ${description}`, country) || (countrySpecific && articles.length < 3);
+      if (!accepted) continue;
       const published = Date.parse(date) > 0 ? new Date(date).toISOString() : new Date().toISOString();
       articles.push({ outlet, title, url: link, summary: description.slice(0, 280), publishedAt: published });
       if (articles.length >= 5) break;
