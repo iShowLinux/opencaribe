@@ -433,5 +433,8 @@
     "title": "Actualidad del Caribe",
     "subtitle": "Cobertura de medios de Estados Unidos, actualizada cada hora y filtrada al Caribe y Venezuela.",
     "empty": "Aún no hay noticias coincidentes; vuelve pronto."
+  },
+  "ticker": {
+    "label": "Actualidad"
   }
 }

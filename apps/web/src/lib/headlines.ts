@@ -1,7 +1,7 @@
 import { fetchCaribbeanHeadlines } from '@/lib/news-feeds';
 import { getNewsMeta, listNewsArticles, setNewsMeta, upsertNewsArticles } from './store';
 
-const STALE_MS = 45 * 60 * 1000;
+const STALE_MS = 20 * 60 * 1000;
 
 /** Refreshes the headline board from US outlets. Errors leave the last cache intact. */
 export async function refreshHeadlines(): Promise<number> {

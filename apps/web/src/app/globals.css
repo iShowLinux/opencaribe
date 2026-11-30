@@ -121,3 +121,17 @@ html.theme-gta h3 {
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+
+/* Headline ticker marquee */
+@keyframes headline-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--marquee-distance, 50%))); }
+}
+
+.marquee-track {
+  animation: headline-marquee 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}

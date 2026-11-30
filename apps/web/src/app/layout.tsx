@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { StatsBeacon } from '@/components/StatsBeacon';
 import { CountryMemory } from '@/components/CountryMemory';
 import { GtaMode } from '@/components/GtaMode';
+import { HeadlineTicker } from '@/components/HeadlineTicker';
 import { getLocale, getMessages } from 'next-intl/server';
 import { COUNTRIES } from '@opencaribe/configuration';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <NextIntlClientProvider locale={locale} messages={messages}>
           <div className="flex min-h-screen flex-col">
             <SiteHeader userName={viewer?.name ?? null} userRole={viewer?.role ?? null} />
+            <HeadlineTicker />
             <main className="flex-1">{children}</main>
             <SiteFooter />
           </div>

@@ -433,5 +433,8 @@
     "title": "Caribbean current events",
     "subtitle": "Coverage from United States outlets, refreshed hourly — filtered to the Caribbean basin and Venezuela.",
     "empty": "No matching stories right now — check back soon."
+  },
+  "ticker": {
+    "label": "Current events"
   }
 }
