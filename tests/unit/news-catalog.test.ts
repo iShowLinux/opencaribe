@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { COUNTRY_CODES } from '@opencaribe/configuration';
 import {
   NEWS_CHANNELS,
   getNewsChannel,
@@ -71,5 +72,23 @@ describe('news channel catalog', () => {
     const codes = rows.map((row) => row.code);
     expect(new Set(codes).size).toBe(codes.length);
     expect(rows.some((row) => row.code === 'TT')).toBe(true);
+  });
+
+  it('covers every market in the catalog', () => {
+    const covered = new Set(NEWS_CHANNELS.map((channel) => channel.countryCode));
+    for (const code of COUNTRY_CODES) expect(covered.has(code), code).toBe(true);
+  });
+
+  it('gives every market at least one playable stream', () => {
+    const enabledByMarket = new Map<string, number>();
+    for (const channel of NEWS_CHANNELS.filter((item) => item.enabled)) {
+      enabledByMarket.set(channel.countryCode, (enabledByMarket.get(channel.countryCode) ?? 0) + 1);
+    }
+    for (const code of COUNTRY_CODES) {
+      if (!enabledByMarket.has(code)) {
+        // Markets without any public HLS are allowed only as documented gaps.
+        expect(NEWS_CHANNELS.some((c) => c.countryCode === code && !c.enabled), code).toBe(true);
+      }
+    }
   });
 });

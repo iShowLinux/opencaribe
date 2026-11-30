@@ -146,7 +146,7 @@ export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
     );
     results.push(...settled);
   }
-  const flat = results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 80);
+  const flat = results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 200);
   (globalThis as Record<string, unknown>).__headlineFeeds = { count: flat.length, perFeed };
   return flat;
 }
