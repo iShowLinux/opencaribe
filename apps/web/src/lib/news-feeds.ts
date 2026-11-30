@@ -77,7 +77,7 @@ function decode(value: string): string {
 
 async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(6000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; OpenCaribe/1.0)', accept: 'application/rss+xml, application/xml, text/xml, */*' } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) {
       console.warn(`[headlines] ${outlet} HTTP ${response.status}`);
       return [];
