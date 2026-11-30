@@ -435,6 +435,7 @@
     "empty": "No matching stories right now — check back soon."
   },
   "ticker": {
-    "label": "Current events"
+    "label": "Current events",
+    "region": "Caribbean"
   }
 }

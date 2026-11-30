@@ -11,12 +11,47 @@ export interface FetchedArticle {
   publishedAt: string;
 }
 
-const FEEDS: Array<{ outlet: string; url: string }> = [
+interface FeedSource {
+  outlet: string;
+  url: string;
+  /** Used to widen matching for regional outlets and to bucket headlines. */
+  country?: string;
+}
+
+const FEEDS: FeedSource[] = [
   { outlet: 'The New York Times', url: 'https://rss.nytimes.com/services/xml/rss/nyt/Americas.xml' },
   { outlet: 'The Washington Post', url: 'https://feeds.washingtonpost.com/rss/world' },
   { outlet: 'CBS News', url: 'https://www.cbsnews.com/latest/rss/world' },
   { outlet: 'NPR', url: 'https://feeds.npr.org/1004/rss' },
+  { outlet: 'Jamaica Observer', url: 'https://jamaicaobserver.com/feed', country: 'JM' },
+  { outlet: 'The Nation (Barbados)', url: 'https://www.nationnews.com/feed/', country: 'BB' },
+  { outlet: 'Dominican Today', url: 'https://dominicantoday.com/feed/', country: 'DO' },
+  { outlet: 'Kaieteur News', url: 'https://kaieteurnewsonline.com/feed/', country: 'GY' },
+  { outlet: 'Haiti Times', url: 'https://haititimes.com/feed/', country: 'HT' },
+  { outlet: 'Breaking Belize News', url: 'https://breakingbelizenews.com/feed/', country: 'BZ' },
+  { outlet: 'Noticel (Puerto Rico)', url: 'https://www.noticel.com/feed', country: 'PR' },
+  { outlet: 'St. Lucia News Online', url: 'https://stlucianewsonline.com/feed/', country: 'LC' },
+  { outlet: 'SVG Nation', url: 'https://www.svgnation.com/feed/', country: 'VC' },
+  { outlet: 'Antigua News Room', url: 'https://antigua.news/feed/', country: 'AG' },
 ];
+
+const COUNTRY_WORDS: Record<string, string[]> = {
+  JM: ['jamaica', 'kingston', 'montego'],
+  BB: ['barbados', 'bridgetown'],
+  DO: ['dominican', 'santo domingo', 'santiago de los'],
+  GY: ['guyana', 'georgetown', 'demerara'],
+  HT: ['haiti', 'port-au-prince', 'haitian'],
+  BZ: ['belize', 'belmopan', 'belize city'],
+  PR: ['puerto rico', 'san juan', 'puerto rican'],
+  LC: ['saint lucia', 'st. lucia', 'castries'],
+  VC: ['saint vincent', 'st. vincent', 'kingstown', 'grenadines'],
+  AG: ['antigua', 'st. john', 'barbuda'],
+  TT: ['trinidad', 'tobago', 'port of spain', 'chaguanas'],
+  VE: ['venezuela', 'caracas', 'maracaibo'],
+  BS: ['bahamas', 'nassau'],
+  CU: ['cuba', 'havana', 'cuban'],
+  SR: ['suriname', 'paramaribo'],
+};
 
 const KEYWORDS = [
   'caribbean', 'haiti', 'cuba', 'jamaica', 'dominican', 'puerto rico', 'trinidad',
@@ -24,11 +59,6 @@ const KEYWORDS = [
   'st. lucia', 'saint vincent', 'antigua', 'dominica', 'st. kitts', 'nevis',
   'virgin islands', 'venezuela', 'caricom', 'havana', 'port-au-prince', 'kingston',
 ];
-
-function matches(text: string): boolean {
-  const haystack = text.toLowerCase();
-  return KEYWORDS.some((keyword) => haystack.includes(keyword));
-}
 
 function decode(value: string): string {
   return value
@@ -42,7 +72,7 @@ function decode(value: string): string {
     .trim();
 }
 
-async function fetchFeed(outlet: string, url: string): Promise<FetchedArticle[]> {
+async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(9000), headers: { 'user-agent': 'OpenCaribe/1.0' } });
     if (!response.ok) return [];
@@ -52,7 +82,7 @@ async function fetchFeed(outlet: string, url: string): Promise<FetchedArticle[]>
     for (const item of items.slice(0, 40)) {
       const block = item[1] ?? '';
       const pick = (tag: string) => {
-        const match = new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`).exec(block);
+        const match = new RegExp(`<${tag}>([\s\S]*?)</${tag}>`).exec(block);
         return match ? decode(match[1] ?? '') : '';
       };
       const title = pick('title');
@@ -60,10 +90,10 @@ async function fetchFeed(outlet: string, url: string): Promise<FetchedArticle[]>
       const description = pick('description') || pick('summary');
       const date = pick('pubDate') || pick('dc:date');
       if (!title || !link) continue;
-      if (!matches(`${title} ${description}`)) continue;
+      if (!matches(`${title} ${description}`, country)) continue;
       const published = Date.parse(date) > 0 ? new Date(date).toISOString() : new Date().toISOString();
       articles.push({ outlet, title, url: link, summary: description.slice(0, 280), publishedAt: published });
-      if (articles.length >= 6) break;
+      if (articles.length >= 5) break;
     }
     return articles;
   } catch {
@@ -71,7 +101,16 @@ async function fetchFeed(outlet: string, url: string): Promise<FetchedArticle[]>
   }
 }
 
+function matches(text: string, country?: string): boolean {
+  const haystack = text.toLowerCase();
+  if (KEYWORDS.some((keyword) => haystack.includes(keyword))) return true;
+  if (country) {
+    return (COUNTRY_WORDS[country] ?? []).some((word) => haystack.includes(word));
+  }
+  return false;
+}
+
 export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
-  const results = await Promise.all(FEEDS.map((feed) => fetchFeed(feed.outlet, feed.url)));
-  return results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 40);
+  const results = await Promise.all(FEEDS.map((feed) => fetchFeed(feed.outlet, feed.url, feed.country)));
+  return results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 60);
 }

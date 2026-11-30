@@ -12,6 +12,53 @@ function countryKeywords(code: CountryCode): string[] {
   return [...new Set([code.toLowerCase(), name, ...words])];
 }
 
+const COUNTRY_WORDS: Record<string, string[]> = {
+  TT: ["trinidad", "tobago", "port of spain"], VE: ["venezuela", "caracas"], JM: ["jamaica", "kingston"],
+  BB: ["barbados", "bridgetown"], DO: ["dominican", "santo domingo"], GY: ["guyana", "georgetown"],
+  HT: ["haiti", "port-au-prince"], PR: ["puerto rico", "san juan"], CU: ["cuba", "havana"],
+  BZ: ["belize", "belize city"], AG: ["antigua", "barbuda"], LC: ["saint lucia", "castries"],
+  GD: ["grenada", "st. george"], DM: ["dominica", "roseau"], VC: ["saint vincent", "kingstown"],
+  KN: ["kitts", "nevis", "basseterre"], SR: ["suriname", "paramaribo"], BS: ["bahamas", "nassau"],
+  AW: ["aruba", "oranjestad"], CW: ["curaçao", "curacao", "willemstad"], VI: ["virgin islands", "charlotte amalie"],
+  VG: ["tortola", "road town"], KY: ["cayman", "george town"], TC: ["turks", "caicos"],
+  MS: ["montserrat"], AI: ["anguilla"], SX: ["sint maarten", "philipsburg"], MQ: ["martinique", "fort-de-france"],
+  GP: ["guadeloupe", "pointe-à-pitre"], GF: ["french guiana", "cayenne"], BQ: ["bonaire", "kralendijk"],
+  CO: ["colombia", "bogotá", "medellín"], PA: ["panama", "panamá", "ciudad de panamá"],
+};
+
+function detectCountry(article: { title: string; summary: string }): string | undefined {
+  const haystack = `${article.title} ${article.summary}`.toLowerCase();
+  for (const [code, words] of Object.entries(COUNTRY_WORDS)) {
+    if (words.some((word) => haystack.includes(word))) return code;
+  }
+  return undefined;
+}
+
+/** Round-robin across countries so the ticker never stacks one market. */
+function interleaveByCountry<T extends { title: string; summary: string; url: string }>(articles: T[]): T[] {
+  const buckets = new Map<string, typeof articles>();
+  for (const article of articles) {
+    const code = detectCountry(article) ?? "other";
+    const bucket = buckets.get(code) ?? [];
+    bucket.push(article);
+    buckets.set(code, bucket);
+  }
+  const ordered = [...buckets.values()].sort((a, b) => b.length - a.length);
+  const result: T[] = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const bucket of ordered) {
+      const next = bucket.shift();
+      if (next) {
+        result.push(next);
+        added = true;
+      }
+    }
+  }
+  return result;
+}
+
 /**
  * Headline marquee under the header. Filters to the market remembered in the
  * `oc_country` cookie (set when the visitor picks a location); with no market
@@ -42,7 +89,8 @@ export async function HeadlineTicker() {
     }
   }
 
-  const links = items.slice(0, 12).map((article) => ({
+  const ordered = scoped ? items : interleaveByCountry(items);
+  const links = ordered.slice(0, 15).map((article) => ({
     id: article.url,
     title: article.title,
     outlet: article.outlet,
@@ -57,7 +105,7 @@ export async function HeadlineTicker() {
         <span className="flex shrink-0 items-center gap-2 text-[11px] font-black uppercase tracking-widest text-teal-300">
           <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500" />
           {t("ticker.label")}
-          {scoped && selected ? ` · ${COUNTRIES[selected].displayName}` : ""}
+          {scoped && selected ? ` · ${COUNTRIES[selected].displayName}` : ` · ${t("ticker.region")}`}
         </span>
         <Marquee items={links} />
       </div>

@@ -435,6 +435,7 @@
     "empty": "Aún no hay noticias coincidentes; vuelve pronto."
   },
   "ticker": {
-    "label": "Actualidad"
+    "label": "Actualidad",
+    "region": "Caribe"
   }
 }
