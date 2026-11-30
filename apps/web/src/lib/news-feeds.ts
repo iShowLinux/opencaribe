@@ -83,19 +83,16 @@ async function fetchFeed(outlet: string, url: string, country?: string): Promise
       return [];
     }
     const xml = await response.text();
-    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
-    if (items.length === 0) console.warn(`[headlines] ${outlet} parsed 0 items (len ${xml.length})`);
+    const blocks = xml.split('<item>').slice(1).map((part) => part.split('</item>')[0] ?? '');
+    if (blocks.length === 0) console.warn(`[headlines] ${outlet} parsed 0 items (len ${xml.length})`);
+    const pick = (block: string, tag: string) => ((block.split(`<${tag}>`)[1] ?? '').split(`</${tag}>`)[0] ?? '').trim();
     const articles: FetchedArticle[] = [];
-    for (const item of items.slice(0, 40)) {
-      const block = item[1] ?? '';
-      const pick = (tag: string) => {
-        const match = new RegExp(`<${tag}>([\s\S]*?)</${tag}>`).exec(block);
-        return match ? decode(match[1] ?? '') : '';
-      };
-      const title = pick('title');
-      const link = pick('link');
-      const description = pick('description') || pick('summary');
-      const date = pick('pubDate') || pick('dc:date');
+    for (const block of blocks.slice(0, 40)) {
+      const body = block ?? '';
+      const title = pick(body, 'title');
+      const link = pick(body, 'link');
+      const description = pick(body, 'description') || pick(body, 'summary');
+      const date = pick(body, 'pubDate') || pick(body, 'dc:date');
       if (!title || !link) continue;
       // Regional outlets: always carry their three latest stories (they are
       // country-specific by nature) plus any keyword-matching item. Global
