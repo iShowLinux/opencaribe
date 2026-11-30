@@ -26,7 +26,8 @@ const COUNTRY_WORDS: Record<string, string[]> = {
   CO: ["colombia", "bogotá", "medellín"], PA: ["panama", "panamá", "ciudad de panamá"],
 };
 
-function detectCountry(article: { title: string; summary: string }): string | undefined {
+function detectCountry(article: { title: string; summary: string; country?: string }): string | undefined {
+  if (article.country) return article.country;
   const haystack = `${article.title} ${article.summary}`.toLowerCase();
   for (const [code, words] of Object.entries(COUNTRY_WORDS)) {
     if (words.some((word) => haystack.includes(word))) return code;
@@ -80,8 +81,10 @@ export async function HeadlineTicker() {
   let scoped = false;
   if (selected) {
     const keywords = countryKeywords(selected);
-    const matches = board.filter((article) =>
-      keywords.some((keyword) => `${article.title} ${article.summary}`.toLowerCase().includes(keyword)),
+    const matches = board.filter(
+      (article) =>
+        article.country === selected ||
+        keywords.some((keyword) => `${article.title} ${article.summary}`.toLowerCase().includes(keyword)),
     );
     if (matches.length > 0) {
       items = matches;

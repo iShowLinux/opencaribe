@@ -1,3 +1,5 @@
+import { COUNTRIES, COUNTRY_CODES } from '@opencaribe/configuration';
+
 /**
  * Caribbean current-events headlines from United States news outlets.
  * Feeds are official publisher RSS endpoints; items are filtered to the
@@ -7,6 +9,7 @@ export interface FetchedArticle {
   outlet: string;
   title: string;
   url: string;
+  country?: string;
   summary: string;
   publishedAt: string;
 }
@@ -74,7 +77,7 @@ function decode(value: string): string {
 
 async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(12000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; OpenCaribe/1.0)', accept: 'application/rss+xml, application/xml, text/xml, */*' } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(7000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; OpenCaribe/1.0)', accept: 'application/rss+xml, application/xml, text/xml, */*' } });
     if (!response.ok) return [];
     const xml = await response.text();
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
@@ -97,7 +100,9 @@ async function fetchFeed(outlet: string, url: string, country?: string): Promise
       const accepted = matches(`${title} ${description}`, country) || (countrySpecific && articles.length < 3);
       if (!accepted) continue;
       const published = Date.parse(date) > 0 ? new Date(date).toISOString() : new Date().toISOString();
-      articles.push({ outlet, title, url: link, summary: description.slice(0, 280), publishedAt: published });
+      const source = title.includes(' - ') ? title.slice(title.lastIndexOf(' - ') + 3).trim() : outlet;
+      const cleanTitle = source !== outlet ? title.slice(0, title.lastIndexOf(' - ')).trim() : title;
+      articles.push({ outlet: source, title: cleanTitle, url: link, country, summary: description.slice(0, 280), publishedAt: published });
       if (articles.length >= 5) break;
     }
     return articles;
@@ -117,6 +122,13 @@ function matches(text: string, country?: string): boolean {
 }
 
 export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
-  const results = await Promise.all(FEEDS.map((feed) => fetchFeed(feed.outlet, feed.url, feed.country)));
-  return results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 60);
+  // Per-market Google News feeds: reachable from serverless and always fresh,
+  // they guarantee every island/country has current coverage.
+  const googleFeeds: FeedSource[] = COUNTRY_CODES.map((code) => ({
+    outlet: COUNTRIES[code].displayName,
+    url: `https://news.google.com/rss/search?q=${encodeURIComponent(COUNTRIES[code].displayName)}&hl=en-US&gl=US&ceid=US:en`,
+    country: code,
+  }));
+  const results = await Promise.all([...FEEDS, ...googleFeeds].map((feed) => fetchFeed(feed.outlet, feed.url, feed.country)));
+  return results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 80);
 }

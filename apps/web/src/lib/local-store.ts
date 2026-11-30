@@ -113,6 +113,7 @@ export interface LocalNewsArticle {
   outlet: string;
   title: string;
   url: string;
+  country?: string;
   summary: string;
   publishedAt: string;
   fetchedAt: string;
