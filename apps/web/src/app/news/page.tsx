@@ -20,8 +20,12 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   const locale = (await getLocale()) as Locale;
   const t = await getT();
 
-  const channels = listNewsChannels({ country: rawCountry || undefined });
+  const rawCategory = typeof query.category === 'string' ? query.category : '';
+  const channels = listNewsChannels({ country: rawCountry || undefined }).filter((channel) =>
+    rawCategory ? channel.category === rawCategory : true,
+  );
   const countries = listNewsCountries();
+  const categories: Array<'news' | 'general' | 'music' | 'sports' | 'movies' | 'entertainment' | 'culture'> = ['news', 'general', 'music', 'sports', 'movies', 'entertainment', 'culture'];
 
   return (
     <Container className="py-10">
@@ -50,6 +54,29 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
         ))}
       </div>
 
+      <div className="mt-6 flex flex-wrap gap-2" role="navigation" aria-label={t('news.categoryLabel')}>
+        <Link
+          href={`/news${rawCountry ? `?country=${rawCountry}` : ''}`}
+          className={`rounded-full border px-3 py-1.5 text-sm font-medium ${!rawCategory ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-300 text-slate-700 hover:border-teal-500 dark:border-slate-700 dark:text-slate-200'}`}
+        >
+          {t('news.catAll')}
+        </Link>
+        {categories.map((category) => {
+          const params = new URLSearchParams();
+          if (rawCountry) params.set('country', rawCountry);
+          params.set('category', category);
+          return (
+            <Link
+              key={category}
+              href={`/news?${params.toString()}`}
+              className={`rounded-full border px-3 py-1.5 text-sm font-medium ${rawCategory === category ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-300 text-slate-700 hover:border-teal-500 dark:border-slate-700 dark:text-slate-200'}`}
+            >
+              {t(`news.cat.${category}`)}
+            </Link>
+          );
+        })}
+      </div>
+
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {channels.map((channel) => (
           <Link key={channel.id} href={`/news/${channel.id}`}>
@@ -63,7 +90,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
                 )}
               </div>
               <p className="text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
-                {channel.countryName[locale]}
+                {channel.countryName[locale]} · {t(`news.cat.${channel.category}`)}
               </p>
               <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{channel.note ?? channel.owner}</p>
               <p className="mt-auto text-xs text-slate-500 dark:text-slate-400">{channel.language}</p>

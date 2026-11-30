@@ -401,7 +401,19 @@
     "language": "Idioma",
     "owner": "Operador",
     "tabLive": "TV en vivo",
-    "tabHeadlines": "Noticias"
+    "tabHeadlines": "Noticias",
+    "cat": {
+      "all": "Todas las categorías",
+      "news": "Noticias",
+      "general": "General",
+      "music": "Música",
+      "sports": "Deportes",
+      "movies": "Películas",
+      "entertainment": "Entretenimiento",
+      "culture": "Cultura"
+    },
+    "catAll": "Todas las categorías",
+    "categoryLabel": "Todas las categorías"
   },
   "footer": {
     "tagline": "Infraestructura abierta de mercado para el Caribe y Latinoamérica.",

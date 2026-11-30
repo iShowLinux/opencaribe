@@ -21,7 +21,7 @@ interface FeedSource {
   country?: string;
 }
 
-const FEEDS: FeedSource[] = [
+export const FEEDS: FeedSource[] = [
   { outlet: 'The New York Times', url: 'https://rss.nytimes.com/services/xml/rss/nyt/Americas.xml' },
   { outlet: 'The Washington Post', url: 'https://feeds.washingtonpost.com/rss/world' },
   { outlet: 'CBS News', url: 'https://www.cbsnews.com/latest/rss/world' },
@@ -126,6 +126,7 @@ function matches(text: string, country?: string): boolean {
 }
 
 export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
+  const perFeed: Array<{ outlet: string; count: number }> = [];
   // Per-market Google News feeds: reachable from serverless and always fresh,
   // they guarantee every island/country has current coverage.
   const googleFeeds: FeedSource[] = COUNTRY_CODES.map((code) => ({
@@ -133,6 +134,14 @@ export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
     url: `https://news.google.com/rss/search?q=${encodeURIComponent(COUNTRIES[code].displayName)}&hl=en-US&gl=US&ceid=US:en`,
     country: code,
   }));
-  const results = await Promise.all([...FEEDS, ...googleFeeds].map((feed) => fetchFeed(feed.outlet, feed.url, feed.country)));
-  return results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 80);
+  const results = await Promise.all(
+    [...FEEDS, ...googleFeeds].map(async (feed) => {
+      const articles = await fetchFeed(feed.outlet, feed.url, feed.country);
+      perFeed.push({ outlet: feed.outlet, count: articles.length });
+      return articles;
+    }),
+  );
+  const flat = results.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 80);
+  (globalThis as Record<string, unknown>).__headlineFeeds = { count: flat.length, perFeed };
+  return flat;
 }

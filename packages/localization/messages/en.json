@@ -401,7 +401,19 @@
     "language": "Language",
     "owner": "Operator",
     "tabLive": "Live TV",
-    "tabHeadlines": "Headlines"
+    "tabHeadlines": "Headlines",
+    "cat": {
+      "all": "All categories",
+      "news": "News",
+      "general": "General",
+      "music": "Music",
+      "sports": "Sports",
+      "movies": "Movies",
+      "entertainment": "Entertainment",
+      "culture": "Culture"
+    },
+    "catAll": "All categories",
+    "categoryLabel": "All categories"
   },
   "footer": {
     "tagline": "Open marketplace infrastructure for the Caribbean and Latin America.",

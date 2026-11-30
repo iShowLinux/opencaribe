@@ -1,0 +1,1308 @@
+candidates: 784
+verified: 163
+[
+ {
+  "cc": "SX",
+  "id": "981PearlFM.sx",
+  "name": "98.1 Pearl FM",
+  "cat": "music",
+  "web": "http://pearlfmradio.sx/",
+  "url": "https://live2.tensila.com/pearl-v-1.pearlfm/hls/live/mystream.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "AbejalesTV.ve",
+  "name": "AbejalesTV",
+  "cat": "entertainment",
+  "web": "https://abejalestv.blogspot.com/",
+  "url": "https://streamtv.intervenhosting.net:3228/live/abejalestvlive.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "AguacateTV.ve",
+  "name": "Aguacate TV",
+  "cat": "entertainment",
+  "web": "https://aguacatetv.com/",
+  "url": "https://stream.aguacatetv.com:3949/hybrid/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "AguilaTV.do",
+  "name": "Aguila TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/aguila-tv",
+  "url": "https://fox.hostlagarto.com:8081/aguilatv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "AhoraTV.do",
+  "name": "Ahora TV",
+  "cat": "general",
+  "web": "https://www.ahoratv.com/",
+  "url": "https://stream.haislin.com/ahoratv/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "AlcarrizosTV.do",
+  "name": "Alcarrizos TV",
+  "cat": "general",
+  "web": "https://alcarrizostv.com/",
+  "url": "https://5790d294af2dc.streamlock.net/alcarrizostv/alcarrizostv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "AlegreTVRD.do",
+  "name": "Alegre TV RD",
+  "cat": "entertainment",
+  "web": "https://www.vivalivetv.com/channel/alegre-tv-rd",
+  "url": "https://streamunoapp.com:3149/live/alegretvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "AltantoTV.do",
+  "name": "Altanto TV",
+  "cat": "general",
+  "web": "https://altanto.com.do/",
+  "url": "https://stream.haislin.com/ls_j3BOKxBbUJ/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Ame47.do",
+  "name": "Ame 47",
+  "cat": "general",
+  "web": "https://www.rdmusica.com/",
+  "url": "https://ss2.tvrdomi.com:1936/ame47/ame47/playlist.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "AnzoateguiTV.ve",
+  "name": "Anzoategui TV",
+  "cat": "general",
+  "web": "https://anzoategui.tv/",
+  "url": "https://vcp2.myplaytv.com/anzoateguitv/anzoateguitv/playlist.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "AS3SportTV.ve",
+  "name": "AS3 Sport TV",
+  "cat": "sports",
+  "web": "",
+  "url": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8"
+ },
+ {
+  "cc": "TT",
+  "id": "AtlanticTV.tt",
+  "name": "Atlantic TV",
+  "cat": "entertainment",
+  "web": "https://trinicricket.com/",
+  "url": "https://trinicricket.com/hls/0/stream.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "BaniVision.do",
+  "name": "Bani Vision",
+  "cat": "general",
+  "web": "https://www.banivision.com/",
+  "url": "https://videostream.shockmedia.com.ar/hls/banivision/banivision.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Bellavision.do",
+  "name": "Bellavision",
+  "cat": "entertainment",
+  "web": "https://bellavision8.com/",
+  "url": "https://fox.hostlagarto.com:8081/bellavision8hd/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "BocaChicaTV.do",
+  "name": "Boca Chica TV",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/boca-chica-tv/",
+  "url": "https://fox.hostlagarto.com:8081/bocachicatv/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "BQ",
+  "id": "Bonairetv.bq",
+  "name": "Bonaire.tv",
+  "cat": "culture",
+  "web": "https://bonaire.tv/",
+  "url": "https://media.streambrothers.com:1936/8506/8506/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "BonaoTV.do",
+  "name": "Bonao TV",
+  "cat": "general",
+  "web": "https://www.bonaotv.com/",
+  "url": "https://tele-stream.telecasa.net/live/st2/bonaotv-hd/index.m3u8"
+ },
+ {
+  "cc": "CW",
+  "id": "BonceTV.cw",
+  "name": "Bonce TV",
+  "cat": "entertainment",
+  "web": "https://www.bonce.tv/",
+  "url": "https://seswa.bonce.tv/hls/bonceswa.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "BonchesLatinosTV.do",
+  "name": "Bonches Latinos TV",
+  "cat": "entertainment",
+  "web": "https://boncheslatinos.com/",
+  "url": "https://5790d294af2dc.streamlock.net/latinostv/latinostv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Boreal.do",
+  "name": "Boreal",
+  "cat": "movies",
+  "web": "https://borealtelevision.com/",
+  "url": "https://edge.essastream.com/borealtelevision/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "PR",
+  "id": "BoricuaTV.pr",
+  "name": "Boricua TV",
+  "cat": "general",
+  "web": "https://www.boricuatv.net/",
+  "url": "https://2-fss-2.streamhoster.com/pl_138/amlst:201284-1347630/playlist.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "BTATV.ve",
+  "name": "BTA TV",
+  "cat": "music",
+  "web": "https://btatv.tv/",
+  "url": "https://cloud.fastchannel.es/manifiest/hls/prog9/btatv.m3u8"
+ },
+ {
+  "cc": "PR",
+  "id": "BuenaTV.pr",
+  "name": "Buena TV",
+  "cat": "entertainment",
+  "web": "",
+  "url": "https://59825a54e4454.streamlock.net:8443/papo351/papo351/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CamuTV.do",
+  "name": "Camu TV",
+  "cat": "general",
+  "web": "http://www.camutv.net",
+  "url": "https://183.giatvcdn.com/ssh101/ssh101/camutv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Canal17RTVD.do",
+  "name": "Canal 17 RTVD",
+  "cat": "culture",
+  "web": "https://rtvd.gob.do/",
+  "url": "https://cdn.protvradiostream.com/rtvd17/ngrp:rtvd17_all/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Canal4RD.do",
+  "name": "Canal 4 RD",
+  "cat": "general",
+  "web": "https://rtvd.gob.do/",
+  "url": "https://cdn.protvradiostream.com/canal4rd-1/ngrp:canal4rd-1_all/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CanalCatorce.do",
+  "name": "Canal Catorce",
+  "cat": "general",
+  "web": "http://14tv.live/",
+  "url": "https://stream.haislin.com/14tv/index.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "CanalCdelZulia.ve",
+  "name": "Canal C del Zulia",
+  "cat": "general",
+  "web": "https://canalc.vercel.app",
+  "url": "https://calm-forest-3478.cristianbracho904.workers.dev/live/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CanaldelSol.do",
+  "name": "Canal del Sol",
+  "cat": "general",
+  "web": "https://www.canaldelsol.com/",
+  "url": "https://stream.canaldelsol.com/sol26/live_1080.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "CanalDiplomatico.ve",
+  "name": "Canal Diplomatico",
+  "cat": "culture",
+  "web": "http://canaldiplomatico.com/",
+  "url": "https://master.myplaytv.com:2020/hls/canaldiplomatico/canaldiplomatico.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CanalDTV.do",
+  "name": "Canal DTV",
+  "cat": "general",
+  "web": "https://dominiodtv.blogspot.com/",
+  "url": "https://s.emisoras.tv:8081/dtv/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CanalMultivision.do",
+  "name": "Canal Multivision",
+  "cat": "general",
+  "web": "https://canalmultivision.com/",
+  "url": "https://183.giatvcdn.com/ssh101/ssh101/canalmulti24/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CanangaTV.do",
+  "name": "Cananga TV",
+  "cat": "general",
+  "web": "https://canangatv.com/",
+  "url": "https://cdn.streamingcpanel.com:3545/live/canangatlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CanaTVDigital.do",
+  "name": "Cana TV Digital",
+  "cat": "general",
+  "web": "https://canatvdigital.com/",
+  "url": "https://cdnfox.hostlagarto.com/canatvdigital/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CaobaTVRadio.do",
+  "name": "Caoba TV Radio",
+  "cat": "general",
+  "web": "https://caobatvradio.com/",
+  "url": "https://host.streamingnation.live:3940/live/caobatvlive.m3u8"
+ },
+ {
+  "cc": "LC",
+  "id": "CaribbeanHot7TV.lc",
+  "name": "Caribbean Hot 7 TV",
+  "cat": "general",
+  "web": "https://www.caribbeanhottv.com/",
+  "url": "https://vids1.intacs.com/caribbeanhot7tv/ch7-1.stream/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CascaraTV.do",
+  "name": "Cascara TV",
+  "cat": "general",
+  "web": "https://cascaratv.com/",
+  "url": "https://ss2.tvrdomi.com:1936/cascaratv/cascaratv/playlist.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "CatatumboTV.ve",
+  "name": "Catatumbo TV",
+  "cat": "general",
+  "web": "https://catatumbo.tv/",
+  "url": "https://cloud.fastchannel.es/manifiest/hls/prog9/catatumbotv.m3u8"
+ },
+ {
+  "cc": "PR",
+  "id": "CAtv.pr",
+  "name": "CAtv",
+  "cat": "general",
+  "web": "http://caribbeanadvantage.com",
+  "url": "https://video2.getstreamhosting.com:19360/8216/8216.m3u8"
+ },
+ {
+  "cc": "BB",
+  "id": "CBCTV8.bb",
+  "name": "CBC TV8",
+  "cat": "general",
+  "web": "https://www.cbc.bb/",
+  "url": "https://1740288887.rsc.cdn77.org/1740288887/index.m3u8"
+ },
+ {
+  "cc": "VG",
+  "id": "CBNTV.vg",
+  "name": "CBN TV",
+  "cat": "general",
+  "web": "https://www.cbnvirginislands.com/",
+  "url": "https://5790d294af2dc.streamlock.net/CBNVI/CBNVI/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CDNDeportes.do",
+  "name": "CDN Deportes",
+  "cat": "sports",
+  "web": "https://cdndeportes.com.do/",
+  "url": "https://hls.tvabierta.net/hls/036.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CenovisionHD.do",
+  "name": "Cenovision HD",
+  "cat": "general",
+  "web": "https://cenovision.com/",
+  "url": "https://5790d294af2dc.streamlock.net/cenovision/cenovision/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CibaenaTV.do",
+  "name": "Cibaena TV",
+  "cat": "entertainment",
+  "web": "https://www.vivalivetv.com/channel/cibaena-tv",
+  "url": "https://streamunoapp.com:3958/live/cibaenatvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CinevisionCanal19.do",
+  "name": "Cinevision Canal 19",
+  "cat": "general",
+  "web": "http://www.canal19.do/",
+  "url": "https://5790d294af2dc.streamlock.net/tvhdlive/tvhdlive/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ClaroTelevisionDominicana.do",
+  "name": "Claro Television Dominicana",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/claro-tv-dominicana",
+  "url": "https://streamunoapp.com:3960/live/claroteledomlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ClaroVisionTV.do",
+  "name": "Claro Vision TV",
+  "cat": "entertainment",
+  "web": "",
+  "url": "https://streamunoapp.com:3057/live/clarovisiontvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CNTMasTV.do",
+  "name": "CNT Mas TV",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/ctnmas/",
+  "url": "https://edge.essastream.com/cntmas/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CodigoTV.do",
+  "name": "Codigo TV",
+  "cat": "general",
+  "web": "https://codigotv.net/en-vivo/",
+  "url": "https://edge.essastream.com/codigotv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ColimdoTV.do",
+  "name": "Colimdo TV",
+  "cat": "sports",
+  "web": "https://colimdotv.com/",
+  "url": "https://cnn.livestreaminggroup.info:3132/live/colimdotvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ColomeTV.do",
+  "name": "Colome TV",
+  "cat": "general",
+  "web": "https://colometv.com/#/other/vivo",
+  "url": "https://ss2.tvrdomi.com:1936/colometv/colometv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ColorVision.do",
+  "name": "Color Vision",
+  "cat": "general",
+  "web": "https://colorvision.com.do/",
+  "url": "https://cdn4.wind.do/streams/colorvision/colorvision_master.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ConstanzaTV.do",
+  "name": "ConstanzaTV",
+  "cat": "general",
+  "web": "https://www.constanzatv.com/",
+  "url": "https://183.giatvcdn.com/ssh101/ssh101/ctv8hd/playlist.m3u8"
+ },
+ {
+  "cc": "AW",
+  "id": "CoolFM989.aw",
+  "name": "Cool FM 98.9",
+  "cat": "music",
+  "web": "https://coolaruba.com/",
+  "url": "https://live2.tensila.com/cool-v-1.arubara/hls/master.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Coral39.do",
+  "name": "Coral 39",
+  "cat": "general",
+  "web": "https://telesistema11.com.do/",
+  "url": "https://hls.tvabierta.net/hls/039.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CotubanamaTV.do",
+  "name": "Cotubanama TV",
+  "cat": "general",
+  "web": "https://cotubanamadigital.net/",
+  "url": "https://host.streamingnation.live/p/3588/hybrid/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CromTV.do",
+  "name": "CromTV",
+  "cat": "general",
+  "web": "https://www.cromtv.com/",
+  "url": "https://fox.hostlagarto.com:8081/cromtv/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CTTCanal49.do",
+  "name": "CTT Canal 49",
+  "cat": "general",
+  "web": "",
+  "url": "https://cdnfox.hostlagarto.com/cct49/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "CVVisionTV.do",
+  "name": "CV Vision TV",
+  "cat": "general",
+  "web": "https://www.ccvdigital.com/",
+  "url": "https://eu1.servers10.com:8081/8128/index.m3u8"
+ },
+ {
+  "cc": "LC",
+  "id": "DBSTV.lc",
+  "name": "DBS TV",
+  "cat": "general",
+  "web": "https://dbstvstlucia.com/",
+  "url": "https://stream.dbstvstlucia.com/hls/dbstv_main.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "DelPuebloTV.do",
+  "name": "Del Pueblo TV",
+  "cat": "general",
+  "web": "https://www.tvdominicana.net/livetv/watch/delpueblotv/49",
+  "url": "https://vdopanel.jlahozconsulting.com:3869/hybrid/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "DeltaTVCanal50.do",
+  "name": "Delta TV Canal 50",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/delta-tv-canal-50/",
+  "url": "https://fox.hostlagarto.com:8081/deltatv50/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "DigitalVision63.do",
+  "name": "Digital Vision 63",
+  "cat": "general",
+  "web": "",
+  "url": "https://ss2.tvrdomi.com:1936/digitalvision/digitalvision/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "EliasPinaTV.do",
+  "name": "Elias Pina TV",
+  "cat": "general",
+  "web": "https://eliaspinatv.net/",
+  "url": "https://cloud2.streaminglivehd.com:1936/8078/8078/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ElPitucoTV.do",
+  "name": "El Pituco TV",
+  "cat": "general",
+  "web": "https://elpituco.com/",
+  "url": "https://imagenuniversaltv.net:3439/live/elpitucolive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ElSeis6.do",
+  "name": "El Seis 6",
+  "cat": "general",
+  "web": "https://elseis.do/",
+  "url": "https://stream.elseis.do/canal6/live_1080.m3u8"
+ },
+ {
+  "cc": "BQ",
+  "id": "EnergiaTV.bq",
+  "name": "Energia TV",
+  "cat": "general",
+  "web": "https://energiabonaire.com/",
+  "url": "https://sincerecloud.stream/loadbalancer/public/actMdyoE.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "entelevision.do",
+  "name": "entelevision",
+  "cat": "general",
+  "web": "https://entelevision.com/",
+  "url": "https://stream.haislin.com/entelevision/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "EnterateRD.do",
+  "name": "Enterate RD",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/enterate-rd",
+  "url": "https://5790d294af2dc.streamlock.net/enteraterd/enteraterd/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "EntunoTV.do",
+  "name": "Entuno TV",
+  "cat": "general",
+  "web": "https://www.tvdominicana.net/livetv/details/entuno-tv/50",
+  "url": "https://soportedvb.click:3442/live/entunotvlive.m3u8"
+ },
+ {
+  "cc": "GP",
+  "id": "ETV.gp",
+  "name": "ETV",
+  "cat": "general",
+  "web": "https://www.etv.gp/",
+  "url": "https://edge12.vedge.infomaniak.com/livecast/ik:etvgp/manifest.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Farovision.do",
+  "name": "Farovision",
+  "cat": "general",
+  "web": "http://farovision.net/",
+  "url": "https://5790d294af2dc.streamlock.net/femeninatv/femeninatv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "FRATATV.do",
+  "name": "FRATA TV",
+  "cat": "general",
+  "web": "https://fratatv.com/en-vivo/",
+  "url": "https://vdopanel.jlahozconsulting.com:3706/hybrid/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "FuegoTV.do",
+  "name": "Fuego TV",
+  "cat": "music",
+  "web": "http://fuego40.com/",
+  "url": "https://streamunoapp.com:3553/live/cromtvlive.m3u8"
+ },
+ {
+  "cc": "MQ",
+  "id": "FUSIONTV.mq",
+  "name": "FUSION TV",
+  "cat": "music",
+  "web": "https://fusiontv.fr/",
+  "url": "https://edge20.vedge.infomaniak.com/livecast/ik:fusiontv/manifest.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "GalaxiATeVe.do",
+  "name": "GalaxiATeVe",
+  "cat": "entertainment",
+  "web": "https://grupomediosdelnorte.com/",
+  "url": "https://streaming.grupomediosdelnorte.com:19360/galaxiateve/galaxiateve.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "GHTelevision.do",
+  "name": "GH Television",
+  "cat": "general",
+  "web": "https://ghtelevision.com/",
+  "url": "https://fox.hostlagarto.com:8081/ghtelevision/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "GiTelevision.do",
+  "name": "Gi Television",
+  "cat": "entertainment",
+  "web": "https://gitelevision.com/",
+  "url": "https://canal.gitelevisionserver.com/live/DIEEFIh506fL8huspvl0f0c2PZF3/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "GlobalTV.do",
+  "name": "Global TV",
+  "cat": "general",
+  "web": "https://globaltv.com.do/",
+  "url": "https://vtm1.msinteractiva.com/globaltv/globaltv/playlist.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "GuaroTV.ve",
+  "name": "Guaro TV",
+  "cat": "entertainment",
+  "web": "",
+  "url": "https://stream.guarotv.net:3592/hybrid/play.m3u8"
+ },
+ {
+  "cc": "AW",
+  "id": "HeartRadioAruba.aw",
+  "name": "Heart Radio Aruba",
+  "cat": "music",
+  "web": "https://www.heartradio.com/",
+  "url": "https://live2.tensila.com/heart-v-1.heartar/hls/live/mystream.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "HTVLive.do",
+  "name": "HTV Live",
+  "cat": "entertainment",
+  "web": "https://canalhtvlive.com/",
+  "url": "https://stream1.28tv.online/HTVLiveCanal52/index.m3u8"
+ },
+ {
+  "cc": "MQ",
+  "id": "IdentiteTeleCaraibes.mq",
+  "name": "Identite Tele Caraibes",
+  "cat": "music",
+  "web": "https://identiteradio.com/tv/",
+  "url": "https://vdo2.pro-fhi.net:3769/stream/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ImagenUniversalTV.do",
+  "name": "Imagen Universal TV",
+  "cat": "general",
+  "web": "https://imagenuniversaltv.com/",
+  "url": "https://imagenuniversaltv.net:3771/live/iutvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "InformeTV.do",
+  "name": "Informe TV",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/informe-tv/",
+  "url": "https://edge.essastream.com/informetv/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "InterTV.ve",
+  "name": "Inter TV",
+  "cat": "entertainment",
+  "web": "https://intervenhosting.net/",
+  "url": "https://streamtv.intervenhosting.net:3439/hybrid/play.m3u8"
+ },
+ {
+  "cc": "BS",
+  "id": "IslandLuckTV.bs",
+  "name": "Island Luck TV",
+  "cat": "entertainment",
+  "web": "https://iltvstudios.com/",
+  "url": "https://cdn3.wowza.com/5/dFA0TmRpeFdNVXhT/NetUp/ILTV.stream/playlist.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "IslaTV.ve",
+  "name": "Isla TV",
+  "cat": "general",
+  "web": "https://islatv.tv/",
+  "url": "https://59d39900ebfb8.streamlock.net/islatv/islatv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "JARABACOATV.do",
+  "name": "JARABACOA TV",
+  "cat": "entertainment",
+  "web": "https://dominicanchannels.com/jarabacoatv/",
+  "url": "https://streaming.jarabacoatv.com/Jarabacoa_tv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "JPDTV.do",
+  "name": "JPD TV",
+  "cat": "general",
+  "web": "https://juanpabloduartetv.com/",
+  "url": "https://imagenuniversaltv.net:3026/live/juanpabloduartetvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "JuniorTechnologiaTV.do",
+  "name": "Junior Technologia TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/junior-technologia",
+  "url": "https://streamunoapp.com:3616/live/juniorrodrigueztvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "LaDescargaTV.do",
+  "name": "La Descarga TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/la-descarga-tv",
+  "url": "https://video.udwn.net:19360/ladescargatv/ladescargatv.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "LagunaTV.do",
+  "name": "Laguna TV",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/laguna-tv/",
+  "url": "https://cnn.hostlagarto.com/lagutv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "LaHoraTV.do",
+  "name": "La Hora TV",
+  "cat": "general",
+  "web": "https://lahoratv.org/",
+  "url": "https://edge.enhdtv.com/8206/index.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "LaraenRedes.ve",
+  "name": "Lara en Redes",
+  "cat": "entertainment",
+  "web": "https://laraenredes.com/",
+  "url": "https://streamtv.laraenredes.com:3020/hybrid/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "LarivisionTV.do",
+  "name": "Larivision TV",
+  "cat": "general",
+  "web": "https://www.larivision.com/",
+  "url": "https://live.larivision.net/livelan/live.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "LaRutaTV.do",
+  "name": "La Ruta TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/la-ruta-tv",
+  "url": "https://streamunoapp.com:3983/live/larutatvlive.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "LatinaTV.ve",
+  "name": "Latina TV",
+  "cat": "general",
+  "web": "https://latinamedios.com/en-vivo-tv/",
+  "url": "https://streamtv.latinamedios.com:3413/live/latinatvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "LatinaTVInternacional.do",
+  "name": "Latina TV Internacional",
+  "cat": "general",
+  "web": "https://latinatvinternacional.com/",
+  "url": "https://5790d294af2dc.streamlock.net/latinatv/latinatv/chunklist.m3u8"
+ },
+ {
+  "cc": "PR",
+  "id": "LaX.pr",
+  "name": "La-X",
+  "cat": "music",
+  "web": "https://lax.fm/portal/la-x-radio-visual/",
+  "url": "https://stream.eleden.com/livelax/ngrp:livelax_all/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "LenaTV.do",
+  "name": "Lena TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/lena-radio-tv",
+  "url": "https://5790d294af2dc.streamlock.net/lenaratv/lenaratv/playlist.m3u8"
+ },
+ {
+  "cc": "BQ",
+  "id": "Live99FM.bq",
+  "name": "Live99FM",
+  "cat": "music",
+  "web": "",
+  "url": "https://media.streambrothers.com:1936/8014/8014/playlist.m3u8"
+ },
+ {
+  "cc": "GP",
+  "id": "MadrasFMTV.gp",
+  "name": "Madras FM TV",
+  "cat": "music",
+  "web": "https://www.madrasfm.tv/",
+  "url": "https://edge12.vedge.infomaniak.com/livecast/ik:madrasfmtv/manifest.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MaimonTVCanal3.do",
+  "name": "Maimon TV Canal 3",
+  "cat": "music",
+  "web": "https://www.maimontv.com/",
+  "url": "https://tele-stream.telecasa.net/live/st3/maimontv-hd/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MakaoTV.do",
+  "name": "Makao TV",
+  "cat": "music",
+  "web": "https://makaoradio.com/#makaotv",
+  "url": "https://live.obslivestream.com/makaomux/tracks-v2a1/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MakinaTV.do",
+  "name": "Makina TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/makina-tv",
+  "url": "https://vdopanel.jlahozconsulting.com:3303/live/makinalive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ManaclarTelevision.do",
+  "name": "Manaclar Television",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/manaclar-television",
+  "url": "https://5790d294af2dc.streamlock.net/manaclar/manaclar/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ManielTV.do",
+  "name": "Maniel TV",
+  "cat": "general",
+  "web": "https://manieltv.com/",
+  "url": "https://5790d294af2dc.streamlock.net/manieltv/manieltv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MarlaVision.do",
+  "name": "Marla Vision",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/merla-vision",
+  "url": "https://soportedvb.click:3877/live/merlavisionlive.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "MasTalk.ve",
+  "name": "Mas Talk",
+  "cat": "entertainment",
+  "web": "https://www.venevisionplay.com/",
+  "url": "https://vod2live.univtec.com/manifest/89290956-94ab-4950-accb-a54bbd7e176f.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "MaximaTV.ve",
+  "name": "Maxima TV",
+  "cat": "entertainment",
+  "web": "https://maximatv.net/",
+  "url": "https://maximatv.net/hls/stream.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MegaCineTV.do",
+  "name": "Mega Cine TV",
+  "cat": "movies",
+  "web": "https://dominicanchannels.com/mega-cine-tv/",
+  "url": "https://cnn.hostlagarto.com/megacinetv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MiavisionTV.do",
+  "name": "Miavision TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/miavision",
+  "url": "https://edge.essastream.com/miavisiontv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Microvision10.do",
+  "name": "Microvision 10",
+  "cat": "general",
+  "web": "https://microvision.com.do/",
+  "url": "https://streaming.telecablecentral.com.do/live/MicroHD/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MITurnoTV.do",
+  "name": "MI Turno TV",
+  "cat": "general",
+  "web": "https://miturno.com.do/miturnotv/",
+  "url": "https://video.udwn.net:19360/miturnotv/miturnotv.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MontecristiDigital8.do",
+  "name": "Montecristi Digital 8",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/montecristi-digital-8/",
+  "url": "https://soportedvb.click:3400/live/montecristitvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MontonesTV.do",
+  "name": "Montones TV",
+  "cat": "music",
+  "web": "https://montonestv.com/",
+  "url": "https://183.giatvcdn.com/ssh101/ssh101/montonestv1/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "MorroTV.do",
+  "name": "MorroTV",
+  "cat": "general",
+  "web": "https://www.morrodigital.com/",
+  "url": "https://fox.hostlagarto.com:8081/morrotv/playlist.m3u8"
+ },
+ {
+  "cc": "GY",
+  "id": "MTVGuyana.gy",
+  "name": "MTV Guyana",
+  "cat": "general",
+  "web": "https://www.mtvgy.com/live",
+  "url": "https://stream.mtvgy.com/mtvguyana/index.fmp4.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Musavision.do",
+  "name": "Musavision",
+  "cat": "general",
+  "web": "https://musavision.com/",
+  "url": "https://cnn.hostlagarto.com/musavisiontv/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "NavarreteTelevision.do",
+  "name": "Navarrete Television",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/navarrete-television/",
+  "url": "https://cnn.hostlagarto.com/ntvnavarrete/index.m3u8"
+ },
+ {
+  "cc": "KN",
+  "id": "NevisTelevision.kn",
+  "name": "Nevis Television",
+  "cat": "general",
+  "web": "https://www.nevistvonline.com/",
+  "url": "https://media.slactech.com:1936/NTvDirect/ngrp:NTvDirect_all/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "NitidaTV.do",
+  "name": "Nitida TV",
+  "cat": "entertainment",
+  "web": "https://nitidafm.com/",
+  "url": "https://vs20.live.opencaster.com/bznudxxdtppv/index.m3u8"
+ },
+ {
+  "cc": "AW",
+  "id": "NosIslaTV.aw",
+  "name": "Nos Isla TV",
+  "cat": "entertainment",
+  "web": "https://nosisla.tv",
+  "url": "https://cdn01.setar.aw/Canal23/canal23/playlist.m3u8"
+ },
+ {
+  "cc": "BQ",
+  "id": "NosTVBonaire2.bq",
+  "name": "NosTV Bonaire 2",
+  "cat": "general",
+  "web": "https://www.nostvbonaire.com/",
+  "url": "https://stream2.nostvbonaire.com/hls/0/stream.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "NotisurTV.do",
+  "name": "Notisur TV",
+  "cat": "general",
+  "web": "https://www.notisurbani.com/index.php",
+  "url": "https://ss2.tvrdomi.com:1936/notisur/notisur/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "OndaTV.do",
+  "name": "Onda TV",
+  "cat": "general",
+  "web": "https://cableondaoriental.com/onda-tv/",
+  "url": "https://cnn.hostlagarto.com/ondatv/index.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "OnzaTV.ve",
+  "name": "Onza TV",
+  "cat": "general",
+  "web": "https://onzatv.com/",
+  "url": "https://streaming.hostpannel.lat/hls/video_156/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ORBITTV.do",
+  "name": "ORBIT TV",
+  "cat": "general",
+  "web": "https://orbittv.net/",
+  "url": "https://cnn.hostlagarto.com/orbittv/tracks-v1a1/mono.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "PalmarTV.do",
+  "name": "Palmar TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/palmar-tv",
+  "url": "https://streamunoapp.com:3255/live/palmartvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "PeraviaVision.do",
+  "name": "Peravia Vision",
+  "cat": "general",
+  "web": "https://peraviavision.tv/",
+  "url": "https://ss2.tvrdomi.com:1936/peraviavision/peraviavision/playlist.m3u8"
+ },
+ {
+  "cc": "AG",
+  "id": "PointeTV.ag",
+  "name": "Pointe TV",
+  "cat": "general",
+  "web": "https://pointville.ag/",
+  "url": "https://tv.pointville.ag/hls/mystream.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "PortalDigitalTV.do",
+  "name": "Portal Digital TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/portal-digital-tv",
+  "url": "https://edge.essastream.com/portaldigital/index.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "PortuguesaTelevision.ve",
+  "name": "Portuguesa Television",
+  "cat": "general",
+  "web": "https://portutv.com/",
+  "url": "https://streamtv.intervenhosting.net:3789/live/portutvlive.m3u8"
+ },
+ {
+  "cc": "AW",
+  "id": "Power1017FM.aw",
+  "name": "Power 101.7 FM",
+  "cat": "music",
+  "web": "http://www.powerfm1017.com/",
+  "url": "https://vcp11.myplaytv.com/powerfm/powerfm/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "PronemsTV.do",
+  "name": "Pronems TV",
+  "cat": "entertainment",
+  "web": "https://www.pronemstv.com/",
+  "url": "https://fox.hostlagarto.com:8081/pronemstv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "PuntaCanaTV.do",
+  "name": "Punta Cana TV",
+  "cat": "general",
+  "web": "http://www.puntacanatvrd.com/",
+  "url": "https://fox.hostlagarto.com:8081/puntacanatv/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "PuntoTV.do",
+  "name": "Punto TV",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/punto-tv-canal-40/",
+  "url": "https://fox.hostlagarto.com:8081/puntotv/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "PuntoTVDigital40.do",
+  "name": "Punto TV Digital 40",
+  "cat": "general",
+  "web": "https://puntotvdigital.net/television-online/",
+  "url": "https://ss2.tvrdomi.com:1936/puntotvdigital/puntotvdigital/playlist.m3u8"
+ },
+ {
+  "cc": "HT",
+  "id": "RadioTeleHit.ht",
+  "name": "Radio Tele Hit",
+  "cat": "music",
+  "web": "http://www.hitfmhaiti.com/tele-hit/",
+  "url": "https://59d39900ebfb8.streamlock.net/RadioTelehit/RadioTelehit/playlist.m3u8"
+ },
+ {
+  "cc": "GP",
+  "id": "RadioTVBasseTerre.gp",
+  "name": "Radio TV Basse-Terre",
+  "cat": "general",
+  "web": "https://www.rtvbt.fr/",
+  "url": "https://vdo.ssl-stream.com:3412/stream/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ReadyTVCanal6.do",
+  "name": "Ready TV Canal 6",
+  "cat": "general",
+  "web": "https://readytelevision.com/en-vivo/",
+  "url": "https://streaming.telecablecentral.com.do/ReadyTV/ReadyHD/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "ReporteroTV.do",
+  "name": "Reportero TV",
+  "cat": "general",
+  "web": "https://dominicanchannels.com/reportero-tv/",
+  "url": "https://streamrd.cloud:5443/LiveApp/streams/J3E3REmLNBzirS9A10575071547538.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "RetrovisionTV.do",
+  "name": "Retro vision TV",
+  "cat": "general",
+  "web": "https://retrovisionmia.com/",
+  "url": "https://5790d294af2dc.streamlock.net/retrovision/retrovision/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "RETV.do",
+  "name": "R&E TV",
+  "cat": "entertainment",
+  "web": "",
+  "url": "https://cloud2.streaminglivehd.com:1936/8072/8072/playlist.m3u8"
+ },
+ {
+  "cc": "GP",
+  "id": "RHTGuadeloupe.gp",
+  "name": "RHT Guadeloupe",
+  "cat": "music",
+  "web": "https://www.rhtguadeloupe.fr/",
+  "url": "https://edge12.vedge.infomaniak.com/livecast/ik:livehautetension/manifest.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "RomanaTVCanal42.do",
+  "name": "Romana TV Canal 42",
+  "cat": "general",
+  "web": "https://romanatv42.com/",
+  "url": "https://videoserver.tmcreativos.com:19360/cvmhbyrcat/cvmhbyrcat.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "RTelevision.do",
+  "name": "R Television",
+  "cat": "general",
+  "web": "https://www.tvdominicana.net/livetv/watch/r-television/38",
+  "url": "https://vdopanel.jlahozconsulting.com/p/3142/hybrid/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SanIsidroTV.do",
+  "name": "San Isidro TV",
+  "cat": "general",
+  "web": "",
+  "url": "https://5790d294af2dc.streamlock.net/expresooriental/expresooriental/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SantaCruzTV.do",
+  "name": "Santa Cruz TV",
+  "cat": "general",
+  "web": "https://santacruztv8.com/",
+  "url": "https://host.streamingnation.live/p/3345/hybrid/play.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SantiagoTV.do",
+  "name": "Santiago TV",
+  "cat": "general",
+  "web": "http://www.santiagotv.net/",
+  "url": "https://edge.essastream.com/telemilenio/playlist.m3u8"
+ },
+ {
+  "cc": "TT",
+  "id": "ScorchTV.tt",
+  "name": "Scorch TV",
+  "cat": "music",
+  "web": "https://scorchtv.com/",
+  "url": "https://w6oy7x7jlxrg-hls-live.5centscdn.com/MandETV/955ad3298db330b5ee880c2c9e6f23a0.sdp/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SenalDigitalTV.do",
+  "name": "Senal Digital TV",
+  "cat": "general",
+  "web": "https://canalesdominicanos.live/senal-digital-tv/",
+  "url": "https://soportedvb.click:3494/live/senaldigitaltvlive.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SiembraTV.do",
+  "name": "Siembra TV",
+  "cat": "music",
+  "web": "",
+  "url": "https://streamunoapp.com:3809/live/siembratvlive.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "SiembraTV.ve",
+  "name": "Siembra TV",
+  "cat": "general",
+  "web": "https://siembratv.com/",
+  "url": "https://cloud2.streaminglivehd.com:1936/siembratv/siembratv/playlist.m3u8"
+ },
+ {
+  "cc": "TT",
+  "id": "SmashRadioTT.tt",
+  "name": "Smash Radio TT",
+  "cat": "music",
+  "web": "https://www.smashradiott.com",
+  "url": "https://nginx.smashradiott.com/hls/program/master.m3u8"
+ },
+ {
+  "cc": "VE",
+  "id": "SomosTV.ve",
+  "name": "Somos TV",
+  "cat": "general",
+  "web": "https://corporacionsomos.com/",
+  "url": "https://vcp3.myplaytv.com/somostv/somostv/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "Super7FM.do",
+  "name": "Super7FM",
+  "cat": "entertainment",
+  "web": "https://super7fm.com/",
+  "url": "https://stream.haislin.com/super7fm/index.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SuperDigitalTV.do",
+  "name": "Super Digital TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/super-digital-tv",
+  "url": "https://cdn.streamrd.cloud/live/ch_kb5qe1zr.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SuperTV55.do",
+  "name": "Super TV 55",
+  "cat": "general",
+  "web": "https://www.supertv55.tv/",
+  "url": "https://ss2.tvrdomi.com:1936/supertv55/supertv55/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "SurTV.do",
+  "name": "Sur TV",
+  "cat": "general",
+  "web": "https://empresasradiofonicas.com.do/canal-de-television/",
+  "url": "https://ss2.tvrdomi.com:1936/eradiofonicas/eradiofonicas/playlist.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "TainoLiveTV.do",
+  "name": "Taino Live TV",
+  "cat": "general",
+  "web": "https://www.vivalivetv.com/channel/taino-tv-live",
+  "url": "https://tainolivetv.com/hls/taino2026.m3u8"
+ },
+ {
+  "cc": "DO",
+  "id": "TeleAntillas.do",
+  "name": "Tele Antillas",
+  "cat": "general",
+  "web": "https://teleantillas.com.do/",
+  "url": "https://hls.tvabierta.net/hls/010.m3u8"
+ }
+]
