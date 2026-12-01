@@ -69,6 +69,12 @@ export async function findUserByEmail(email: string): Promise<LocalUser | undefi
   return rows[0] ? toLocalUser(rows[0]) : undefined;
 }
 
+function isUniqueViolation(error: unknown): boolean {
+  const candidate = error as { code?: string; message?: string; cause?: { code?: string; message?: string } } | null;
+  const messages = [candidate?.message ?? '', candidate?.cause?.message ?? ''];
+  return candidate?.code === '23505' || candidate?.cause?.code === '23505' || messages.some((m) => /duplicate key|unique/i.test(m));
+}
+
 export async function createUser(input: { name: string; email: string; password: string }): Promise<LocalUser> {
   const db = getDb();
   const email = input.email.trim().toLowerCase();
@@ -78,7 +84,7 @@ export async function createUser(input: { name: string; email: string; password:
   try {
     await db.insert(schema.users).values({ id, email, name: input.name.trim(), role: isAdminEmail(email) ? 'admin' : 'user' });
   } catch (error) {
-    if (error instanceof Error && /unique/i.test(error.message)) throw new Error('EMAIL_TAKEN');
+    if (isUniqueViolation(error)) throw new Error('EMAIL_TAKEN');
     throw error;
   }
 
