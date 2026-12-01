@@ -147,7 +147,15 @@
     "orContinueWith": "O continúa con",
     "continueGoogle": "Continuar con Google",
     "continueX": "Continuar con X",
-    "socialDisabled": "El inicio de sesión social aún no está configurado."
+    "socialDisabled": "El inicio de sesión social aún no está configurado.",
+    "passwordHint": "Al menos 10 caracteres.",
+    "errName": "Introduce un nombre visible (2–80 caracteres).",
+    "errEmail": "Introduce un correo válido.",
+    "errPassword": "La contraseña debe tener al menos 10 caracteres.",
+    "errInvalid": "Revisa los campos del formulario e inténtalo de nuevo.",
+    "errTaken": "Ese correo ya está registrado. Prueba iniciar sesión.",
+    "errBanned": "Esta cuenta está suspendida.",
+    "errGeneric": "Algo salió mal. Inténtalo de nuevo."
   },
   "favorites": {
     "title": "Anuncios guardados",

@@ -93,9 +93,9 @@ async function fetchFeed(outlet: string, url: string, country?: string): Promise
     const articles: FetchedArticle[] = [];
     for (const block of blocks.slice(0, 40)) {
       const body = block ?? '';
-      const title = pick(body, 'title');
+      const title = decode(pick(body, 'title'));
       const link = pick(body, 'link');
-      const description = pick(body, 'description') || pick(body, 'summary');
+      const description = decode(pick(body, 'description') || pick(body, 'summary'));
       const date = pick(body, 'pubDate') || pick(body, 'dc:date');
       if (!title || !link) continue;
       // Regional outlets: always carry their three latest stories (they are

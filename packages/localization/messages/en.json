@@ -147,7 +147,15 @@
     "orContinueWith": "Or continue with",
     "continueGoogle": "Continue with Google",
     "continueX": "Continue with X",
-    "socialDisabled": "Social sign-in is not configured yet."
+    "socialDisabled": "Social sign-in is not configured yet.",
+    "passwordHint": "At least 10 characters.",
+    "errName": "Enter a display name (2–80 characters).",
+    "errEmail": "Enter a valid email address.",
+    "errPassword": "Password must be at least 10 characters.",
+    "errInvalid": "Please check the form fields and try again.",
+    "errTaken": "That email is already registered. Try signing in instead.",
+    "errBanned": "This account is suspended.",
+    "errGeneric": "Something went wrong. Please try again."
   },
   "favorites": {
     "title": "Saved listings",
