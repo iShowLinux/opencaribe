@@ -3,9 +3,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale } from 'next-intl/server';
 import type { Locale } from '@opencaribe/configuration';
-import {Badge, Container} from '@opencaribe/ui';
+import { Badge, Container, SectionTitle } from '@opencaribe/ui';
 import { getT } from '@/lib/t';
 import { listNewsChannels, listNewsCountries } from '@/lib/channels';
+import { getHeadlineBoard } from '@/lib/headlines';
+import { NewsArticleCard } from '@/components/NewsArticleCard';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

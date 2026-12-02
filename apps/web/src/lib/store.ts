@@ -204,7 +204,7 @@ export async function listChatMessages(limit = 100): Promise<local.LocalChatMess
   return impl.listChatMessages(limit);
 }
 
-export async function upsertNewsArticles(rows: Array<{ outlet: string; title: string; url: string; country?: string; summary: string; publishedAt: string }>): Promise<number> {
+export async function upsertNewsArticles(rows: Array<{ outlet: string; title: string; url: string; country?: string; summary: string; imageUrl?: string; publishedAt: string }>): Promise<number> {
   return impl.upsertNewsArticles(rows);
 }
 

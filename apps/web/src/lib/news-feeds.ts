@@ -11,6 +11,7 @@ export interface FetchedArticle {
   url: string;
   country?: string;
   summary: string;
+  imageUrl?: string;
   publishedAt: string;
 }
 
@@ -75,6 +76,62 @@ function decode(value: string): string {
     .trim();
 }
 
+function attr(tag: string, name: string): string {
+  const marker = `${name}="`;
+  const start = tag.indexOf(marker);
+  if (start === -1) return '';
+  const value = tag.slice(start + marker.length);
+  const end = value.indexOf('"');
+  return end === -1 ? '' : value.slice(0, end);
+}
+
+function httpUrl(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const url = decode(value).trim();
+  return /^https?:\/\//i.test(url) ? url : undefined;
+}
+
+/**
+ * Pulls the first usable image for an RSS item. Prefers explicit media tags,
+ * then an image enclosure, a bare `<image>` element, and finally the first
+ * `<img src>` inside the description/content payload. Returns undefined when
+ * the item carries no image so the UI can render a placeholder.
+ */
+export function extractArticleImage(item: string): string | undefined {
+  const mediaTag = item.split('<media:content')[1];
+  if (mediaTag) {
+    const tag = '<media:content' + mediaTag.split('>')[0] + '>';
+    const url = httpUrl(attr(tag, 'url'));
+    if (url) return url;
+  }
+  const thumbnail = item.split('<media:thumbnail')[1];
+  if (thumbnail) {
+    const tag = '<media:thumbnail' + thumbnail.split('>')[0] + '>';
+    const url = httpUrl(attr(tag, 'url'));
+    if (url) return url;
+  }
+  const enclosure = item.split('<enclosure')[1];
+  if (enclosure) {
+    const tag = '<enclosure' + enclosure.split('>')[0] + '>';
+    const type = attr(tag, 'type');
+    if (!type || type.startsWith('image/')) {
+      const url = httpUrl(attr(tag, 'url'));
+      if (url) return url;
+    }
+  }
+  const bare = ((item.split('<image>')[1] ?? '').split('</image>')[0] ?? '').trim();
+  const bareUrl = httpUrl(bare);
+  if (bareUrl) return bareUrl;
+  const html = (item.split('<content:encoded>')[1] ?? item.split('<description>')[1] ?? '').split(/<\/(content:encoded|description)>/)[0] ?? '';
+  const img = html.split('<img')[1];
+  if (img) {
+    const tag = '<img' + img.split('>')[0] + '>';
+    const url = httpUrl(attr(tag, 'src'));
+    if (url) return url;
+  }
+  return undefined;
+}
+
 async function fetchFeed(outlet: string, url: string, country?: string): Promise<FetchedArticle[]> {
   try {
     let response = await fetch(url, { signal: AbortSignal.timeout(6000) });
@@ -107,7 +164,7 @@ async function fetchFeed(outlet: string, url: string, country?: string): Promise
       const published = Date.parse(date) > 0 ? new Date(date).toISOString() : new Date().toISOString();
       const source = title.includes(' - ') ? title.slice(title.lastIndexOf(' - ') + 3).trim() : outlet;
       const cleanTitle = source !== outlet ? title.slice(0, title.lastIndexOf(' - ')).trim() : title;
-      articles.push({ outlet: source, title: cleanTitle, url: link, country, summary: description.slice(0, 280), publishedAt: published });
+      articles.push({ outlet: source, title: cleanTitle, url: link, country, summary: description.slice(0, 280), imageUrl: extractArticleImage(body), publishedAt: published });
       if (articles.length >= 5) break;
     }
     return articles;

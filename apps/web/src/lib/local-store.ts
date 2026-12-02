@@ -115,6 +115,7 @@ export interface LocalNewsArticle {
   url: string;
   country?: string;
   summary: string;
+  imageUrl?: string;
   publishedAt: string;
   fetchedAt: string;
 }

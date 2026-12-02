@@ -255,8 +255,8 @@ export function PostListingWizard({ countryCode, locale, signedIn, categories, r
         </section>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          {effectiveStep > 1 && <Button variant="secondary" onClick={() => goTo(effectiveStep - 1)}>{t('back')}</Button>}
-          {effectiveStep < 3 && <Button className="sm:flex-1" onClick={() => goTo(effectiveStep + 1)}>{t('next')}</Button>}
+          {effectiveStep > 1 && <Button type="button" variant="secondary" onClick={() => goTo(effectiveStep - 1)}>{t('back')}</Button>}
+          {effectiveStep < 3 && <Button type="button" className="sm:flex-1" onClick={() => goTo(effectiveStep + 1)}>{t('next')}</Button>}
           {effectiveStep === 3 && (
             <Button type="submit" className="sm:flex-1" disabled={pending}>
               {pending ? '…' : wallet ? t('walletPublish') : signedIn ? t('publish') : t('reviewSubmit')}
