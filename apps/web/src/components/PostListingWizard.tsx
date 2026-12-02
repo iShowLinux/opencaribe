@@ -76,7 +76,7 @@ export function PostListingWizard({ countryCode, locale, signedIn, categories, r
   })();
 
   return (
-    <form action={formAction} className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <form action={formAction} noValidate className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <input type="hidden" name="countryCode" value={countryCode} />
       {wallet && <input type="hidden" name="walletAddress" value={wallet.address} />}
       {/* Honeypot: hidden from people, attractive to bots. */}

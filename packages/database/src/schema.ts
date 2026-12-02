@@ -111,6 +111,7 @@ export const geographyCommunities = pgTable('geography_communities', {
 export const listings = pgTable('listings', {
   id: uuid('id').primaryKey().defaultRandom(),
   sellerId: text('seller_id').notNull().references(() => users.id),
+  walletAddress: text('wallet_address'),
   countryCode: text('country_code').notNull(),
   regionId: text('region_id').notNull(),
   cityId: text('city_id').notNull(),

@@ -145,6 +145,7 @@ export async function persistListing(input: DraftInput): Promise<PublicListing> 
       condition: input.condition,
       attributes: input.attributes,
       contactPreference: input.contactPreference,
+      walletAddress: input.walletAddress ?? null,
       status: input.status ?? 'draft',
     })
     .returning();
