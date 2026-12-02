@@ -386,6 +386,9 @@
   "news": {
     "title": "Noticias del Caribe en vivo",
     "subtitle": "Mira transmisiones de noticias locales de todo el Caribe. Son señales públicas y gratuitas publicadas por sus propietarios.",
+    "headlinesTitle": "Actualidad del Caribe",
+    "headlinesSubtitle": "Titulares recientes de toda la región, actualizados cada hora.",
+    "headlinesAll": "Todos los titulares",
     "live": "En vivo",
     "channels": "Canales",
     "allCountries": "Todos los países",

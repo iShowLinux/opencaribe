@@ -27,6 +27,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
     rawCategory ? channel.category === rawCategory : true,
   );
   const countries = listNewsCountries();
+  const headlines = (await getHeadlineBoard()).slice(0, 6);
   const categories: Array<'news' | 'general' | 'music' | 'sports' | 'movies' | 'entertainment' | 'culture'> = ['news', 'general', 'music', 'sports', 'movies', 'entertainment', 'culture'];
 
   return (
@@ -107,11 +108,20 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
         </p>
       )}
 
-      <p className="mt-8">
-        <Link href="/headlines" className="text-sm font-medium text-teal-700 hover:underline dark:text-teal-300">
-          {t('headlines.title')} →
-        </Link>
-      </p>
+      <section className="mt-12">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SectionTitle className="text-2xl">{t('news.headlinesTitle')}</SectionTitle>
+          <Link href="/headlines" className="text-sm font-medium text-teal-700 hover:underline dark:text-teal-300">
+            {t('news.headlinesAll')} →
+          </Link>
+        </div>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t('news.headlinesSubtitle')}</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {headlines.map((article) => (
+            <NewsArticleCard key={article.url} article={article} />
+          ))}
+        </div>
+      </section>
 
       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t('news.sourceNote')}</p>
     </Container>

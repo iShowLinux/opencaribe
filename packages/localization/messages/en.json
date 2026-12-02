@@ -386,6 +386,9 @@
   "news": {
     "title": "Caribbean News Live",
     "subtitle": "Watch local news streams from across the Caribbean. These are free-to-air public feeds published by their owners.",
+    "headlinesTitle": "Caribbean current events",
+    "headlinesSubtitle": "Recent headlines from across the region, refreshed hourly.",
+    "headlinesAll": "All headlines",
     "live": "Live",
     "channels": "Channels",
     "allCountries": "All countries",

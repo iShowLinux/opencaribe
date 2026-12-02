@@ -123,7 +123,13 @@ export function extractArticleImage(item: string): string | undefined {
   const bareUrl = httpUrl(bare);
   if (bareUrl) return bareUrl;
   const html = (item.split('<content:encoded>')[1] ?? item.split('<description>')[1] ?? '').split(/<\/(content:encoded|description)>/)[0] ?? '';
-  const img = html.split('<img')[1];
+  // Description bodies are entity-escaped, so unescape before looking for tags.
+  const unescaped = html
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&');
+  const img = unescaped.split('<img')[1];
   if (img) {
     const tag = '<img' + img.split('>')[0] + '>';
     const url = httpUrl(attr(tag, 'src'));
