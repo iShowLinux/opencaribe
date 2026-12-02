@@ -12,6 +12,7 @@ export interface FetchedArticle {
   country?: string;
   summary: string;
   imageUrl?: string;
+  sourceUrl?: string;
   publishedAt: string;
 }
 
@@ -188,7 +189,9 @@ async function fetchFeed(outlet: string, url: string, country?: string): Promise
       const published = Date.parse(date) > 0 ? new Date(date).toISOString() : new Date().toISOString();
       const source = title.includes(' - ') ? title.slice(title.lastIndexOf(' - ') + 3).trim() : outlet;
       const cleanTitle = source !== outlet ? title.slice(0, title.lastIndexOf(' - ')).trim() : title;
-      articles.push({ outlet: source, title: cleanTitle, url: link, country, summary: description.slice(0, 280), imageUrl: extractArticleImage(body), publishedAt: published });
+      const sourceTag = body.split('<source')[1];
+      const sourceUrl = sourceTag ? attr('<source' + sourceTag.split('>')[0] + '>', 'url') : '';
+      articles.push({ outlet: source, title: cleanTitle, url: link, country, summary: description.slice(0, 280), imageUrl: extractArticleImage(body), sourceUrl: sourceUrl || undefined, publishedAt: published });
       if (articles.length >= 5) break;
     }
     return articles;
@@ -208,6 +211,12 @@ function matches(text: string, country?: string): boolean {
 }
 
 async function fetchPageImage(url: string): Promise<string | undefined> {
+  // Google News redirect pages only expose the Google News logo as og:image.
+  try {
+    if (new URL(url).hostname === 'news.google.com') return undefined;
+  } catch {
+    return undefined;
+  }
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(2000) });
     if (!response.ok) return undefined;

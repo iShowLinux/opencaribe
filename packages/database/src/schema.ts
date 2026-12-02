@@ -288,6 +288,7 @@ export const newsArticles = pgTable('news_articles', {
   country: varchar('country', { length: 2 }),
   summary: text('summary'),
   imageUrl: text('image_url'),
+  sourceUrl: text('source_url'),
   publishedAt: timestamp('published_at', { withTimezone: true }).notNull(),
   fetchedAt: timestamp('fetched_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [

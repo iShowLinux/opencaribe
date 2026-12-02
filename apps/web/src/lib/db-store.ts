@@ -594,6 +594,7 @@ function mapNewsArticle(row: typeof schema.newsArticles.$inferSelect): LocalNews
     country: row.country ?? undefined,
     summary: row.summary ?? '',
     imageUrl: row.imageUrl ?? undefined,
+    sourceUrl: row.sourceUrl ?? undefined,
     publishedAt: row.publishedAt.toISOString(),
     fetchedAt: row.fetchedAt.toISOString(),
   };
@@ -611,12 +612,12 @@ export async function listChatMessages(limit = 100): Promise<LocalChatMessage[]>
   return rows.map((row) => ({ id: row.id, userId: row.userId, body: row.body, createdAt: row.createdAt.toISOString() })).reverse();
 }
 
-export async function upsertNewsArticles(rows: Array<{ outlet: string; title: string; url: string; country?: string; summary: string; imageUrl?: string; publishedAt: string }>): Promise<number> {
+export async function upsertNewsArticles(rows: Array<{ outlet: string; title: string; url: string; country?: string; summary: string; imageUrl?: string; sourceUrl?: string; publishedAt: string }>): Promise<number> {
   if (rows.length === 0) return 0;
   const result = await getDb()
     .insert(schema.newsArticles)
-    .values(rows.map((row) => ({ outlet: row.outlet, title: row.title, url: row.url, country: row.country ?? null, summary: row.summary || null, imageUrl: row.imageUrl ?? null, publishedAt: new Date(row.publishedAt) })))
-    .onConflictDoUpdate({ target: schema.newsArticles.url, set: { title: sql`excluded.title`, country: sql`excluded.country`, summary: sql`excluded.summary`, imageUrl: sql`excluded.image_url`, publishedAt: sql`excluded.published_at` } })
+    .values(rows.map((row) => ({ outlet: row.outlet, title: row.title, url: row.url, country: row.country ?? null, summary: row.summary || null, imageUrl: row.imageUrl ?? null, sourceUrl: row.sourceUrl ?? null, publishedAt: new Date(row.publishedAt) })))
+    .onConflictDoUpdate({ target: schema.newsArticles.url, set: { title: sql`excluded.title`, country: sql`excluded.country`, summary: sql`excluded.summary`, imageUrl: sql`excluded.image_url`, sourceUrl: sql`excluded.source_url`, publishedAt: sql`excluded.published_at` } })
     .returning({ id: schema.newsArticles.id });
   return result.length;
 }
