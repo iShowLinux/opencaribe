@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-11-27 (22 Caribbean markets, US headlines feed, chat translation, WhatsApp, live chat)
+Last updated: 2026-12-01 (image headlines, 22 Caribbean markets, US headlines feed, chat translation, WhatsApp, live chat)
 
 ## Repository
 
@@ -44,6 +44,7 @@ Public GitHub repository: https://github.com/iShowLinux/opencaribe (branch `main
 | Sailship logo | Done (live) | Original vector mark (`BrandMark` + `app/icon.svg`), teal tile with white sails/hull |
 | Markets expanded | Done (live) | 22 Caribbean markets incl. TT, VE, JM, BB, GY, BS, DO, HT, PR, CU, BZ, AG, LC, GD, DM, VC, KN, SR, AW, CW, VI, VG; country picker, per-country pages, localized defaults/currencies |
 | Caribbean headlines | Done (live) | `/headlines` aggregates US outlets (NYT Americas, WaPo World, CBS World, NPR World), Caribbean-basin filtered, hourly Vercel cron (`CRON_SECRET`), cached in Postgres |
+| Headline imagery | Done (live) | `news_articles.image_url`/`source_url`; photos from feed media tags + Open Graph for direct URLs, publisher favicon fallback; image grids on `/headlines` and `/news` |
 | Message translation | Done (live) | Every inbox message has a Translate to EN/ES action via the server-side translation proxy |
 | WhatsApp on profiles | Done (live) | Members save a WhatsApp number on their dashboard; sellers expose a wa.me link on their public profile |
 | Live visitor chat | Done (live) | `/chat` room for signed-in members with 5s polling, persisted messages, header nav entry |

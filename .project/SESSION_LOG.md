@@ -173,3 +173,18 @@
 - Crypto launch hardening: wallet connect reuses established Adena sessions in
   the checkout and payments card, balance gate uses each market's configured
   RPC, "coming soon" copy replaced with live-testnet messaging.
+
+## 2026-12-01 — Image headlines
+
+- Headlines now carry imagery: `news_articles` gained `image_url` and
+  `source_url`, populated by `extractArticleImage` (media:content, media:thumbnail,
+  image enclosure, bare `<image>`, escaped `<img>` in description/content) and
+  `extractOgImage` for direct-URL stories. Google News redirect pages are
+  skipped for Open Graph (they only expose the Google News logo).
+- `NewsArticleCard` renders a photo when present, otherwise the publisher
+  favicon (`s2/favicons` on the source host), otherwise a newspaper placeholder.
+- `/headlines` is now an image card grid; `/news` gained a "Caribbean current
+  events" image grid above the channel directory (en+es copy, locale parity).
+- One-off DB backfill mapped `source_url` from other rows of the same outlet.
+- Verified in headless Chromium against production: `/news` 6/6 cards with a
+  visual, `/headlines` 53 images with 7 placeholders, Spanish heading renders.
