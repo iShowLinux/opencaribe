@@ -85,10 +85,28 @@ function attr(tag: string, name: string): string {
   return end === -1 ? '' : value.slice(0, end);
 }
 
+/** Reads an Open Graph/Twitter image from a page's meta tags. */
+export function extractOgImage(html: string): string | undefined {
+  const tags = html.split('<meta').slice(1);
+  for (const raw of tags) {
+    const tag = '<meta' + raw.split('>')[0] + '>';
+    const kind = attr(tag, 'property') || attr(tag, 'name');
+    if (kind !== 'og:image' && kind !== 'twitter:image') continue;
+    const url = httpUrl(attr(tag, 'content'));
+    if (url) return url;
+  }
+  return undefined;
+}
+
+/** Google's RSS redirect pages expose a 300px variant; ask for the original. */
+function normalizeImageUrl(url: string): string {
+  return url.includes('googleusercontent.com') ? url.replace(/=s\d+(-w\d+)?$/, '=s0') : url;
+}
+
 function httpUrl(value: string | undefined): string | undefined {
   if (!value) return undefined;
   const url = decode(value).trim();
-  return /^https?:\/\//i.test(url) ? url : undefined;
+  return /^https?:\/\//i.test(url) ? normalizeImageUrl(url) : undefined;
 }
 
 /**
@@ -189,6 +207,33 @@ function matches(text: string, country?: string): boolean {
   return false;
 }
 
+async function fetchPageImage(url: string): Promise<string | undefined> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(2000) });
+    if (!response.ok) return undefined;
+    return extractOgImage(await response.text());
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Google News items carry no media tag, so the top of the board is mostly
+ * text. Fetch Open Graph images for a bounded number of imageless stories so
+ * the first screen has photos without crawling the whole board.
+ */
+export async function enrichArticleImages(articles: FetchedArticle[], limit = 12): Promise<void> {
+  const targets = articles.filter((article) => !article.imageUrl).slice(0, limit);
+  for (let index = 0; index < targets.length; index += 6) {
+    const batch = targets.slice(index, index + 6);
+    await Promise.all(batch.map(async (article) => {
+      const image = await fetchPageImage(article.url);
+      if (image) article.imageUrl = image;
+    }));
+    if (index + 6 < targets.length) await new Promise((resolve) => setTimeout(resolve, 300));
+  }
+}
+
 export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
   const perFeed: Array<{ outlet: string; count: number }> = [];
   // Per-market Google News feeds: reachable from serverless and always fresh,
@@ -233,6 +278,7 @@ export async function fetchCaribbeanHeadlines(): Promise<FetchedArticle[]> {
     if (!deduped.has(article.url)) deduped.set(article.url, article);
   }
   const flat = [...deduped.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 200);
+  await enrichArticleImages(flat);
   (globalThis as Record<string, unknown>).__headlineFeeds = { count: flat.length, perFeed };
   return flat;
 }

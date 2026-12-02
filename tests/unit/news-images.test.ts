@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { extractArticleImage } from '../../apps/web/src/lib/news-feeds';
+import { extractArticleImage, extractOgImage } from '../../apps/web/src/lib/news-feeds';
 
 describe('headline image extraction', () => {
   it('reads media:content, media:thumbnail and image enclosures', () => {
@@ -27,5 +27,20 @@ describe('headline image extraction', () => {
     expect(extractArticleImage('<item><media:content url="data:image/png;base64,AAAA"></media:content></item>'))
       .toBeUndefined();
     expect(extractArticleImage('<item><title>No imagery</title></item>')).toBeUndefined();
+  });
+});
+
+describe('open graph image extraction', () => {
+  it('reads og:image and twitter:image meta tags in any attribute order', () => {
+    expect(extractOgImage('<meta property="og:image" content="https://cdn.example/og.jpg">'))
+      .toBe('https://cdn.example/og.jpg');
+    expect(extractOgImage('<meta content="https://cdn.example/tw.jpg" name="twitter:image">'))
+      .toBe('https://cdn.example/tw.jpg');
+  });
+
+  it('ignores og:image size variants and upgrades Google thumbnails', () => {
+    expect(extractOgImage('<meta property="og:image:width" content="300">')).toBeUndefined();
+    expect(extractOgImage('<meta property="og:image" content="https://lh3.googleusercontent.com/abc=s0-w300">'))
+      .toBe('https://lh3.googleusercontent.com/abc=s0');
   });
 });
