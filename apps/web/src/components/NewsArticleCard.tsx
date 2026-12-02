@@ -6,7 +6,23 @@ export interface NewsArticleCardData {
   outlet: string;
   summary?: string;
   imageUrl?: string;
+  sourceUrl?: string;
   publishedAt: string;
+}
+
+/** Publisher favicon used when a story has no photo of its own. */
+function publisherFavicon(article: NewsArticleCardData): string | undefined {
+  for (const candidate of [article.sourceUrl, article.url]) {
+    if (!candidate) continue;
+    try {
+      const host = new URL(candidate).hostname;
+      if (!host || host === 'news.google.com') continue;
+      return `https://www.google.com/s2/favicons?domain=${host}&sz=128`;
+    } catch {
+      /* not a usable URL */
+    }
+  }
+  return undefined;
 }
 
 /**
@@ -14,17 +30,29 @@ export interface NewsArticleCardData {
  * labelled placeholder so the grid keeps its rhythm instead of dropping cards.
  */
 export function NewsArticleCard({ article }: { article: NewsArticleCardData }) {
+  const favicon = article.imageUrl ? undefined : publisherFavicon(article);
   return (
     <Card className="flex h-full flex-col overflow-hidden p-0">
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
         {article.imageUrl ? (
-          /* eslint-disable-next-line @next/next/no-img-element -- feed images are remote hosts configured per outlet, a plain img keeps the board dependency-free */
+          /* eslint-disable-next-line @next/next/no-img-element -- feed images come from many outlet CDNs, a plain img keeps the board dependency-free */
           <img
             src={article.imageUrl}
             alt={article.title}
             loading="lazy"
             className="h-full w-full object-cover"
           />
+        ) : favicon ? (
+          <div className="grid h-full w-full place-items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- publisher favicon fallback */}
+            <img
+              src={favicon}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="h-12 w-12 rounded-lg"
+            />
+          </div>
         ) : (
           <div aria-hidden="true" className="grid h-full w-full place-items-center text-3xl">
             📰
